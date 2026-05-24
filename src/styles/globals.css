@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    /* Tabular figures everywhere — numbers should line up across the app. */
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    font-weight: var(--w-regular);
+  }
+
+  /* Editorial display defaults — headings use the serif. */
+  h1, h2, h3, h4 {
+    font-family: 'Newsreader', ui-serif, Georgia, serif;
+    font-weight: var(--w-regular);
+    margin: 0;
+  }
+
+  /* Mono digits should not be artificially italicized by the serif fallback. */
+  code, kbd, samp, .data {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  /* Reduce motion for users who ask. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Print — strip chrome, leave the document. Used by the Pacing planner. */
+  @media print {
+    body {
+      background: white;
+      color: black;
+    }
+    /* Drop top nav, footer, and any element opting out of print. */
+    nav,
+    footer,
+    .no-print {
+      display: none !important;
+    }
+    /* Page margins handled by browser; remove our own bg + padding. */
+    main {
+      padding: 0 !important;
+      max-width: none !important;
+    }
+    /* Hairlines render heavier in print, so soften them. */
+    .hairline,
+    .hairline-b,
+    .hairline-t {
+      border-color: #999 !important;
+    }
+    /* Avoid breaking key panels across pages. */
+    section,
+    article > * {
+      break-inside: avoid;
+    }
+  }
+}
+
+@layer components {
+  /* The single most-used primitive in this app. A 1px hairline that breathes. */
+  .hairline {
+    border: 0;
+    border-top: var(--rule-w) solid var(--rule);
+    height: 0;
+    margin: 0;
+  }
+  .hairline-b { border-bottom: var(--rule-w) solid var(--rule); }
+  .hairline-t { border-top: var(--rule-w) solid var(--rule); }
+
+  /* Small-caps mono label, the workhorse of the layout. */
+  .caps {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--ink-muted);
+    font-weight: var(--w-medium);
+  }
+
+  /* Italic kicker — small serif italic above headings. */
+  .kicker {
+    font-family: 'Newsreader', ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: var(--w-regular);
+    font-size: 0.9375rem;
+    color: var(--ink-muted);
+  }
+
+  /* Hero-sized serif numeral. */
+  .display-hero {
+    font-family: 'Newsreader', ui-serif, Georgia, serif;
+    font-weight: var(--w-light);
+    font-size: 8rem;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  /* Data — tech-forward sans for numerals. */
+  .data {
+    font-family: 'Sora', ui-sans-serif, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1, 'ss01' 1;
+  }
+
+  /* Section number (I., II., III.) — accent serif. */
+  .roman {
+    font-family: 'Newsreader', ui-serif, Georgia, serif;
+    font-style: italic;
+    color: var(--accent);
+  }
+}

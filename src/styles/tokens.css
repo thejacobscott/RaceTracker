@@ -1,0 +1,32 @@
+:root {
+  /* Paper & ink */
+  --paper:       #f7f3eb;
+  --paper-2:     #efeadb;
+  --ink:         #1f2024;
+  --ink-muted:   #6b6862;
+  --ink-faint:   #a09c92;
+  --rule:        #dcd6c8;
+
+  /* Single hot accent — classic golden brown, warm and read on cream */
+  --accent:      #a87b3a;
+  --accent-soft: #c9a661;
+
+  /* Discipline tints — muted, ink-on-paper */
+  --swim:        #3a6a8c;
+  --bike:        #b25a2e;
+  --run:         #5a7a3a;
+  --brick:       #6a4a6a;
+  --strength:    #5a4a3a;
+
+  /* Layout rhythm */
+  --gutter-x:    6rem;
+  --gutter-x-tight: 1.5rem;
+  --rule-w:      1px;
+
+  /* Type weight knobs */
+  --w-light:     300;
+  --w-regular:   400;
+  --w-medium:    500;
+  --w-semibold:  600;
+  --w-bold:      700;
+}

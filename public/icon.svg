@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#f7f3eb"/>
+  <rect x="32" y="32" width="448" height="448" fill="none" stroke="#a87b3a" stroke-width="12"/>
+  <g font-family="Newsreader, Georgia, serif" font-weight="400" fill="#1f2024">
+    <text x="256" y="320" text-anchor="middle" font-size="320">T</text>
+  </g>
+  <g font-family="ui-monospace, monospace" font-size="22" fill="#6b6862" letter-spacing="3">
+    <text x="256" y="430" text-anchor="middle">TRI · 70.3</text>
+  </g>
+</svg>

@@ -1,0 +1,228 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Pencil, Check, X } from 'lucide-react';
+import type { Settings } from '@/lib/db';
+import { saveSettings } from '@/lib/db';
+import { daysUntilRace, weeksUntilRace } from '@/lib/phase';
+import {
+  fmtDateLong,
+  paceSwimPer100,
+  paceBikeMph,
+  paceRunPerMile,
+} from '@/lib/fmt';
+
+interface Props {
+  settings: Settings | null;
+}
+
+export function CountdownHero({ settings }: Props) {
+  const [editing, setEditing] = useState(false);
+
+  if (!settings) {
+    return (
+      <section className="space-y-6">
+        <span className="kicker">no race configured</span>
+        <h1 className="font-display font-light text-[5rem] leading-[0.95] tracking-tight text-ink-muted">
+          set your race
+        </h1>
+        <p className="text-body max-w-reading text-ink-muted">
+          Pick an event in{' '}
+          <Link to="/races" className="underline decoration-accent underline-offset-4 hover:text-ink">
+            Race Finder
+          </Link>{' '}
+          or enter the date in{' '}
+          <Link to="/settings" className="underline decoration-accent underline-offset-4 hover:text-ink">
+            Settings
+          </Link>
+          . Until then this board has nothing to count toward.
+        </p>
+      </section>
+    );
+  }
+
+  const days = daysUntilRace(settings.raceDate);
+  const weeks = weeksUntilRace(settings.raceDate);
+  const passed = days < 0;
+
+  return (
+    <section className="space-y-4">
+      <div className="flex flex-col gap-1">
+        <span className="kicker text-ink-muted">{settings.raceName || 'race day'}</span>
+        <span className="caps text-ink-faint">{fmtDateLong(settings.raceDate)}</span>
+      </div>
+
+      <div className="flex items-baseline gap-6 flex-wrap">
+        <span className="data font-light text-[7.5rem] leading-[0.95] tracking-tight text-ink">
+          {passed ? '0' : days}
+        </span>
+        <span className="font-display italic text-ink-muted text-[1.5rem]">
+          {passed ? 'race day passed' : `days out · ${Math.abs(weeks)} weeks`}
+        </span>
+      </div>
+
+      <hr className="hairline mt-8" />
+
+      <div className="flex items-baseline justify-between gap-4 pt-2">
+        <span className="caps text-ink-faint">target splits</span>
+        {!editing && (
+          <button
+            type="button"
+            onClick={() => setEditing(true)}
+            className="caps text-ink-faint hover:text-accent inline-flex items-center gap-1.5"
+            aria-label="edit targets"
+          >
+            <Pencil size={12} />
+            edit
+          </button>
+        )}
+      </div>
+
+      {editing ? (
+        <EditTargets
+          settings={settings}
+          onCancel={() => setEditing(false)}
+          onSave={async (patch) => {
+            await saveSettings(patch);
+            setEditing(false);
+          }}
+        />
+      ) : (
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-10">
+          <Split label="target finish" value={settings.targetFinish} />
+          <Split
+            label="swim"
+            value={settings.swimTarget}
+            pace={paceSwimPer100(settings.swimTarget)}
+            accent="swim"
+          />
+          <Split
+            label="bike"
+            value={settings.bikeTarget}
+            pace={paceBikeMph(settings.bikeTarget)}
+            accent="bike"
+          />
+          <Split
+            label="run"
+            value={settings.runTarget}
+            pace={paceRunPerMile(settings.runTarget)}
+            accent="run"
+          />
+        </dl>
+      )}
+    </section>
+  );
+}
+
+function Split({
+  label,
+  value,
+  pace,
+  accent,
+}: {
+  label: string;
+  value: string;
+  pace?: string;
+  accent?: 'swim' | 'bike' | 'run';
+}) {
+  const accentClass =
+    accent === 'swim' ? 'text-swim' : accent === 'bike' ? 'text-bike' : accent === 'run' ? 'text-run' : 'text-ink';
+  return (
+    <div className="flex flex-col gap-1">
+      <dt className="caps text-ink-faint">{label}</dt>
+      <dd className={`data text-[1.5rem] font-medium ${accentClass}`}>{value || '—'}</dd>
+      {pace && <span className="data text-[0.8125rem] text-ink-faint">{pace}</span>}
+    </div>
+  );
+}
+
+function EditTargets({
+  settings,
+  onCancel,
+  onSave,
+}: {
+  settings: Settings;
+  onCancel: () => void;
+  onSave: (patch: Partial<Settings>) => Promise<void>;
+}) {
+  const [finish, setFinish] = useState(settings.targetFinish);
+  const [swim, setSwim] = useState(settings.swimTarget);
+  const [bike, setBike] = useState(settings.bikeTarget);
+  const [run, setRun] = useState(settings.runTarget);
+  const [saving, setSaving] = useState(false);
+
+  const handleSave = async () => {
+    setSaving(true);
+    await onSave({
+      targetFinish: finish,
+      swimTarget: swim,
+      bikeTarget: bike,
+      runTarget: run,
+    });
+    setSaving(false);
+  };
+
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={(e) => {
+        e.preventDefault();
+        handleSave();
+      }}
+    >
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-10">
+        <TargetInput label="target finish" value={finish} onChange={setFinish} />
+        <TargetInput label="swim" value={swim} onChange={setSwim} accent="swim" />
+        <TargetInput label="bike" value={bike} onChange={setBike} accent="bike" />
+        <TargetInput label="run"  value={run}  onChange={setRun}  accent="run" />
+      </div>
+
+      <p className="caps text-ink-faint">format: H:MM</p>
+
+      <div className="flex gap-3">
+        <button
+          type="submit"
+          disabled={saving}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink text-paper caps hover:bg-accent disabled:opacity-50"
+        >
+          <Check size={14} />
+          save
+        </button>
+        <button
+          type="button"
+          onClick={onCancel}
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-rule caps text-ink-muted hover:text-ink"
+        >
+          <X size={14} />
+          cancel
+        </button>
+      </div>
+    </form>
+  );
+}
+
+function TargetInput({
+  label,
+  value,
+  onChange,
+  accent,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  accent?: 'swim' | 'bike' | 'run';
+}) {
+  const accentClass =
+    accent === 'swim' ? 'text-swim' : accent === 'bike' ? 'text-bike' : accent === 'run' ? 'text-run' : 'text-ink';
+  return (
+    <label className="flex flex-col gap-1">
+      <span className="caps text-ink-faint">{label}</span>
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder="H:MM"
+        className={`data text-[1.5rem] font-medium bg-transparent border-b border-rule focus:border-accent outline-none w-full ${accentClass}`}
+      />
+    </label>
+  );
+}
