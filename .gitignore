@@ -21,3 +21,6 @@ Thumbs.db
 
 # Claude Code local-only state (user/machine-specific permissions)
 .claude/settings.local.json
+
+# TypeScript incremental-build caches
+*.tsbuildinfo
