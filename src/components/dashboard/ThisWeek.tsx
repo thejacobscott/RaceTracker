@@ -44,7 +44,7 @@ export function ThisWeek({ sessions, today = new Date() }: Props) {
           <li
             key={d.iso}
             className={`flex flex-col gap-2 p-3 border ${
-              d.isToday ? 'border-ink' : 'border-rule'
+              d.isToday ? 'border-accent' : 'border-rule'
             }`}
           >
             <div className="flex items-baseline justify-between">

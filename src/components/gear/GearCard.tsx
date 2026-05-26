@@ -25,9 +25,9 @@ const ICONS: Record<GearItem['type'], LucideIcon> = {
 };
 
 const STATUS_STYLE: Record<GearStatus, { dot: string; text: string }> = {
-  fine:    { dot: 'bg-run',     text: 'text-run' },
-  warn:    { dot: 'bg-bike',    text: 'text-bike' },
-  replace: { dot: 'bg-accent',  text: 'text-accent' },
+  fine:    { dot: 'bg-ok',        text: 'text-ok' },
+  warn:    { dot: 'bg-warn',      text: 'text-warn' },
+  replace: { dot: 'bg-danger',    text: 'text-danger' },
   retired: { dot: 'bg-ink-faint', text: 'text-ink-faint' },
 };
 

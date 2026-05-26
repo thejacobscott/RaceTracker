@@ -27,9 +27,9 @@ const ZONE_LABEL: Record<AcwrZone, string> = {
 
 const ZONE_COLOR: Record<AcwrZone, string> = {
   detraining: 'text-ink-muted',
-  sweet: 'text-run',
-  caution: 'text-bike',
-  danger: 'text-accent',
+  sweet: 'text-ok',
+  caution: 'text-warn',
+  danger: 'text-danger',
 };
 
 export function TrainingLoadACWR({ sessions }: Props) {
@@ -97,11 +97,11 @@ export function TrainingLoadACWR({ sessions }: Props) {
                 {/* Detraining band (0 – 0.6) — load is dropping */}
                 <ReferenceArea y1={0} y2={0.6} fill="var(--ink-faint)" fillOpacity={0.06} />
                 {/* Sweet zone band (0.6 – 1.3) — matches acwr.ts classification */}
-                <ReferenceArea y1={0.6} y2={1.3} fill="var(--run)" fillOpacity={0.08} />
+                <ReferenceArea y1={0.6} y2={1.3} fill="var(--ok)" fillOpacity={0.1} />
                 {/* Caution band (1.3 – 1.5) */}
-                <ReferenceArea y1={1.3} y2={1.5} fill="var(--bike)" fillOpacity={0.08} />
+                <ReferenceArea y1={1.3} y2={1.5} fill="var(--warn)" fillOpacity={0.1} />
                 {/* Danger band (1.5+) */}
-                <ReferenceArea y1={1.5} y2={10} fill="var(--accent)" fillOpacity={0.08} />
+                <ReferenceArea y1={1.5} y2={10} fill="var(--danger)" fillOpacity={0.1} />
                 <ReferenceLine y={1.0} stroke="var(--ink-faint)" strokeDasharray="2 4" />
                 <Line
                   type="monotone"

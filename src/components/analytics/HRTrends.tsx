@@ -92,7 +92,7 @@ export function HRTrends({ sessions, settings }: Props) {
                 dot={{ r: 2.5, fill: 'var(--ink)' }}
                 connectNulls
               />
-              <Scatter dataKey="max" name="max" fill="var(--accent)" shape="circle" />
+              <Scatter dataKey="max" name="max" fill="var(--ink-muted)" shape="circle" />
             </ComposedChart>
           </ResponsiveContainer>
         </div>

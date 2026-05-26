@@ -61,11 +61,13 @@ function Leg({ label, tint, leg }: { label: string; tint: string; leg: LegProjec
     <div className="flex flex-col gap-1">
       <dt className="caps text-ink-faint">{label}</dt>
       <dd className={`data text-[1.5rem] font-medium ${tint}`}>{fmtDuration(leg.seconds)}</dd>
-      <span
-        className={`data text-[0.8125rem] ${leg.fromData ? 'text-ink-faint' : 'text-accent'}`}
-      >
-        {leg.paceLabel}
-      </span>
+      {leg.fromData ? (
+        <span className="data text-[0.8125rem] text-ink-muted">{leg.paceLabel}</span>
+      ) : (
+        <span className="text-[0.8125rem] text-ink-faint italic">
+          {leg.paceLabel} · from target
+        </span>
+      )}
     </div>
   );
 }

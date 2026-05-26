@@ -28,9 +28,11 @@ export function SwimAlert({ sessions, today = new Date() }: Props) {
 
   return (
     <section
-      className={`border-t border-b py-6 px-1 ${
-        urgent ? 'border-accent' : 'border-rule'
-      }`}
+      className={
+        urgent
+          ? 'border-l-2 border-accent pl-4 py-2'
+          : 'border-t border-b border-rule py-6 px-1'
+      }
     >
       <div className="flex items-baseline justify-between gap-6 flex-wrap">
         <div className="flex flex-col gap-1">

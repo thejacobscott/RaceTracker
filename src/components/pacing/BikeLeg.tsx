@@ -59,7 +59,7 @@ function Quarter({ quarter }: { quarter: BikeQuarter }) {
       </header>
 
       <div className="flex flex-col gap-1.5 flex-1">
-        <span className="caps text-accent">{quarter.effortLabel}</span>
+        <span className="caps text-ink-muted">{quarter.effortLabel}</span>
         <h4 className="font-display text-[1.125rem] leading-tight text-ink">{quarter.headline}</h4>
         <p className="text-caption text-ink-muted leading-relaxed">{quarter.strategy}</p>
       </div>

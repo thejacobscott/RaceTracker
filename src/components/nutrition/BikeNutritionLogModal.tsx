@@ -254,7 +254,7 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
               <button
                 type="button"
                 onClick={handleDelete}
-                className="caps text-ink-faint hover:text-accent"
+                className="caps text-ink-faint hover:text-danger"
               >
                 delete
               </button>

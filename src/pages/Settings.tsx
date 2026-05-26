@@ -378,7 +378,8 @@ function DataSection() {
 
         {importMsg && (
           <p
-            className={`caps ${importMsg.startsWith('error') || importMsg.startsWith('could') ? 'text-accent' : 'text-run'}`}
+            className={`caps ${importMsg.startsWith('error') || importMsg.startsWith('could') ? 'text-danger' : 'text-ok'}`}
+            role={importMsg.startsWith('error') || importMsg.startsWith('could') ? 'alert' : 'status'}
           >
             {importMsg}
           </p>
@@ -388,7 +389,7 @@ function DataSection() {
       {/* Reset */}
       <div className="space-y-3 border border-rule p-4">
         <h3 className="font-display text-[1.125rem] text-ink inline-flex items-center gap-2">
-          <AlertTriangle size={16} className="text-accent" aria-hidden="true" />
+          <AlertTriangle size={16} className="text-danger" aria-hidden="true" />
           Reset all data
         </h3>
         <p className="text-body text-ink-muted max-w-reading">
@@ -399,7 +400,7 @@ function DataSection() {
           type="button"
           onClick={handleReset}
           disabled={busy}
-          className="inline-flex items-center gap-2 px-4 py-2 border border-accent caps text-accent hover:bg-accent hover:text-paper disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 border border-danger caps text-danger hover:bg-danger hover:text-paper disabled:opacity-50"
         >
           <RotateCcw size={14} />
           reset everything

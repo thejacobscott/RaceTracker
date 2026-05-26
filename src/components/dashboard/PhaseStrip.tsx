@@ -57,7 +57,7 @@ export function PhaseStrip({ phases, progress }: Props) {
             className="caps text-ink-faint"
             style={{ flexBasis: `${fractions[i] * 100}%` }}
           >
-            <span className={i === progress.index && progress.state === 'in-phase' ? 'text-accent' : ''}>
+            <span className={i === progress.index && progress.state === 'in-phase' ? 'text-ink' : ''}>
               {p.name}
             </span>
           </li>

@@ -8,11 +8,13 @@ interface Props {
   onOpen: () => void;
 }
 
+// Terrain is a difficulty signal, not a discipline — uses status tokens.
+// flat / rolling stay neutral; hilly warns; mountainous = danger.
 const TERRAIN_TINT: Record<RaceEvent['terrain'], string> = {
-  flat: 'text-run',
-  rolling: 'text-bike',
-  hilly: 'text-accent',
-  mountainous: 'text-strength',
+  flat: 'text-ink-muted',
+  rolling: 'text-ink-muted',
+  hilly: 'text-warn',
+  mountainous: 'text-danger',
 };
 
 export function RaceCard({ race, selected, onOpen }: Props) {
