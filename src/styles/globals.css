@@ -1,3 +1,26 @@
+/* =====================================================================
+   Tri Tracker — global styles
+   ---------------------------------------------------------------------
+   Conventions (keep these consistent across the app):
+
+   • .caps and .kicker labels are ALWAYS lowercase.
+     h1/h2/h3/h4 headings are sentence case.
+
+   • Icon sizes (lucide-react):
+       12  inline / decoration (badge check, chevrons inside rows)
+       14  buttons (Plus on "log session", Check on "save")
+       18  modal close (X in dialog headers)
+       20  reserved for hero / empty-state / standalone marks
+
+   • Color tokens carry one meaning each:
+       discipline tints — swim/bike/run/brick/strength only
+       status tokens    — ok/warn/danger only
+       accent           — affirmative / active / "your race" only
+
+   • Hairlines, not boxes. Use .spec-card (top rule only) for grid items;
+     reserve full 4-sided borders for inputs, modals, and explicit frames.
+   ===================================================================== */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -121,15 +144,27 @@
     color: var(--ink-muted);
   }
 
-  /* Hero-sized serif numeral. */
-  .display-hero {
-    font-family: 'Newsreader', ui-serif, Georgia, serif;
+  /* Hero-sized numeral — Sora light, tabular figures, tight tracking.
+     Five tiers; pick by spread weight (xs for inline emphasis, lg for full-spread heroes).
+     Pairs with the `hero-*` Tailwind size scale 1:1 so either approach works. */
+  .display-hero,
+  .display-hero-lg,
+  .display-hero-md,
+  .display-hero-sm,
+  .display-hero-xs {
+    font-family: 'Sora', ui-sans-serif, system-ui, sans-serif;
     font-weight: var(--w-light);
-    font-size: 8rem;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1, 'ss01' 1;
     line-height: 0.95;
     letter-spacing: -0.02em;
     color: var(--ink);
   }
+  .display-hero    { font-size: 7rem; }
+  .display-hero-lg { font-size: 7.5rem; }
+  .display-hero-md { font-size: 6.5rem; }
+  .display-hero-sm { font-size: 6rem; }
+  .display-hero-xs { font-size: 5.5rem; }
 
   /* Data — tech-forward sans for numerals. */
   .data {
@@ -143,5 +178,29 @@
     font-family: 'Newsreader', ui-serif, Georgia, serif;
     font-style: italic;
     color: var(--accent);
+  }
+
+  /* Grid-item card — hairlines, not boxes. Top rule + breathing room.
+     Replaces 4-sided borders on gear cards, race cards, badges, PR cards,
+     pacing-quarter cards, etc. The grid `gap` separates items visually;
+     this class supplies a single top rule for editorial rhythm. */
+  .spec-card {
+    border-top: var(--rule-w) solid var(--rule);
+    padding-top: 1rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  /* Empty-state lede — italic serif, generous padding.
+     Used by EmptyPageState shells and "no data yet" chart messages. */
+  .empty-state {
+    font-family: 'Newsreader', ui-serif, Georgia, serif;
+    font-style: italic;
+    font-weight: var(--w-regular);
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: var(--ink-muted);
+    padding-top: 2rem;
+    padding-bottom: 2rem;
   }
 }

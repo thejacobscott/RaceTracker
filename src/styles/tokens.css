@@ -11,6 +11,12 @@
   --accent:      #a87b3a;
   --accent-soft: #c9a661;
 
+  /* Status — semantic state colors, kept distinct from disciplines.
+     ok/warn/danger so a green dot always means "fine" regardless of where it appears. */
+  --ok:          #5a7a3a;
+  --warn:        #b87b2e;
+  --danger:      #b04632;
+
   /* Discipline tints — muted, ink-on-paper */
   --swim:        #3a6a8c;
   --bike:        #b25a2e;
