@@ -11,6 +11,8 @@ import {
 import { useSettings } from '@/lib/hooks';
 import { RACES_BY_ID } from '@/lib/races';
 import { SectionLabel } from '@/components/layout/SectionLabel';
+import { PageLoading } from '@/components/layout/PageLoading';
+import { ConfirmDialog } from '@/components/layout/ConfirmDialog';
 
 const baseInput =
   'w-full bg-paper-2 border border-rule px-2 py-1.5 text-body data focus:border-accent focus:outline-none';
@@ -19,7 +21,7 @@ export default function Settings() {
   const settings = useSettings();
 
   if (settings === undefined) {
-    return <div className="caps text-ink-faint">loading…</div>;
+    return <PageLoading />;
   }
 
   if (settings === null) {
@@ -242,6 +244,7 @@ function DataSection() {
   const [busy, setBusy] = useState(false);
   const [pasteValue, setPasteValue] = useState('');
   const [filename, setFilename] = useState<string | null>(null);
+  const [resetStep, setResetStep] = useState<0 | 1 | 2>(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
   const handleExport = async () => {
@@ -283,11 +286,10 @@ function DataSection() {
     await tryImport(text);
   };
 
-  const handleReset = async () => {
-    if (!confirm('Delete ALL data? This wipes sessions, gear, settings, milestones, badges, and nutrition. Cannot be undone.')) {
-      return;
-    }
-    if (!confirm('Really sure? Last chance.')) return;
+  const handleReset = () => setResetStep(1);
+
+  const performReset = async () => {
+    setResetStep(0);
     setBusy(true);
     await clearAllData();
     setBusy(false);
@@ -386,7 +388,7 @@ function DataSection() {
       {/* Reset */}
       <div className="space-y-3 border border-rule p-4">
         <h3 className="font-display text-[1.125rem] text-ink inline-flex items-center gap-2">
-          <AlertTriangle size={16} className="text-accent" />
+          <AlertTriangle size={16} className="text-accent" aria-hidden="true" />
           Reset all data
         </h3>
         <p className="text-body text-ink-muted max-w-reading">
@@ -403,6 +405,23 @@ function DataSection() {
           reset everything
         </button>
       </div>
+
+      <ConfirmDialog
+        open={resetStep === 1}
+        title="Delete ALL data?"
+        body="This wipes sessions, gear, settings, milestones, badges, PRs, and nutrition. There is no undo."
+        confirmLabel="Continue"
+        onConfirm={() => setResetStep(2)}
+        onCancel={() => setResetStep(0)}
+      />
+      <ConfirmDialog
+        open={resetStep === 2}
+        title="Really sure? Last chance."
+        body="The page will return to the first-run setup state."
+        confirmLabel="Delete everything"
+        onConfirm={performReset}
+        onCancel={() => setResetStep(0)}
+      />
     </section>
   );
 }

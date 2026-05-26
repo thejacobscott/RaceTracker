@@ -37,6 +37,10 @@ export function TrainingLoadACWR({ sessions }: Props) {
   const summary = computeAcwr(sessions);
   const hasData = series.some((d) => d.ratio > 0);
 
+  const srSummary = !hasData
+    ? 'Not enough data yet — log roughly 14 days of sessions to see the acute/chronic ratio.'
+    : `Acute-to-chronic workload ratio over the last 90 days. Current ratio ${summary.ratio.toFixed(2)} — ${ZONE_LABEL[summary.zone]}. Acute load ${summary.acute.toFixed(0)} arbitrary units, chronic load ${summary.chronic.toFixed(0)} arbitrary units.`;
+
   return (
     <section className="space-y-4">
       <header className="flex items-baseline justify-between">
@@ -82,19 +86,22 @@ export function TrainingLoadACWR({ sessions }: Props) {
                   axisLine={false}
                   tickLine={false}
                   width={36}
-                  domain={[0, 2]}
+                  domain={[0, (max: number) => Math.max(2, Math.ceil(max * 1.1))]}
+                  allowDataOverflow={false}
                 />
                 <Tooltip
                   contentStyle={tooltipStyle}
                   labelStyle={tooltipLabelStyle}
                   formatter={(value: number) => [value.toFixed(2), 'ratio']}
                 />
-                {/* Sweet zone band */}
-                <ReferenceArea y1={0.8} y2={1.3} fill="var(--run)" fillOpacity={0.08} />
-                {/* Caution band */}
+                {/* Detraining band (0 – 0.6) — load is dropping */}
+                <ReferenceArea y1={0} y2={0.6} fill="var(--ink-faint)" fillOpacity={0.06} />
+                {/* Sweet zone band (0.6 – 1.3) — matches acwr.ts classification */}
+                <ReferenceArea y1={0.6} y2={1.3} fill="var(--run)" fillOpacity={0.08} />
+                {/* Caution band (1.3 – 1.5) */}
                 <ReferenceArea y1={1.3} y2={1.5} fill="var(--bike)" fillOpacity={0.08} />
-                {/* Danger band */}
-                <ReferenceArea y1={1.5} y2={2} fill="var(--accent)" fillOpacity={0.08} />
+                {/* Danger band (1.5+) */}
+                <ReferenceArea y1={1.5} y2={10} fill="var(--accent)" fillOpacity={0.08} />
                 <ReferenceLine y={1.0} stroke="var(--ink-faint)" strokeDasharray="2 4" />
                 <Line
                   type="monotone"
@@ -109,6 +116,7 @@ export function TrainingLoadACWR({ sessions }: Props) {
           )}
         </div>
       </div>
+      <p className="sr-only">{srSummary}</p>
     </section>
   );
 }

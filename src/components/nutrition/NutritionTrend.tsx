@@ -45,6 +45,12 @@ export function NutritionTrend({ logs, sessions }: Props) {
     .filter(Boolean)
     .sort((a, b) => (a!.dateNum - b!.dateNum)) as Point[];
 
+  const carbsValues = data.map((d) => d.carbs);
+  const srSummary =
+    data.length === 0
+      ? 'No bike-nutrition logs yet — log a long ride to see the trend.'
+      : `Carbs per hour across ${data.length} long rides. Range ${Math.min(...carbsValues)}–${Math.max(...carbsValues)} grams per hour. Goal band ${CARB_GOAL_G.low}–${CARB_GOAL_G.high} grams per hour.`;
+
   return (
     <section className="space-y-4">
       <header className="flex items-baseline justify-between">
@@ -145,6 +151,8 @@ export function NutritionTrend({ logs, sessions }: Props) {
           </ResponsiveContainer>
         </div>
       )}
+
+      <p className="sr-only">{srSummary}</p>
 
       <ul className="flex flex-wrap gap-x-5 gap-y-1 pt-2">
         {([1, 2, 3, 4, 5] as const).map((n) => (

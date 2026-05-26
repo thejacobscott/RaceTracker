@@ -10,6 +10,8 @@ import {
   rideMiles,
 } from '@/lib/nutrition';
 import { fmtDate } from '@/lib/fmt';
+import { ConfirmDialog } from '@/components/layout/ConfirmDialog';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 
 interface Props {
   sessions: Session[];
@@ -63,12 +65,21 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
     onClose();
   };
 
-  const handleDelete = async () => {
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const handleDelete = () => {
     if (!editing) return;
-    if (!confirm('Delete this nutrition log?')) return;
+    setConfirmDelete(true);
+  };
+
+  const performDelete = async () => {
+    if (!editing) return;
     await db.nutrition.delete(editing.id);
+    setConfirmDelete(false);
     onClose();
   };
+
+  const trapRef = useFocusTrap<HTMLDivElement>(true);
 
   return (
     <div
@@ -79,6 +90,7 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
       aria-labelledby="nutrition-modal-title"
     >
       <div
+        ref={trapRef}
         className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule shadow-[0_1px_0_0_var(--ink)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -205,7 +217,7 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
                     key={n}
                     type="button"
                     onClick={() => setForm((p) => ({ ...p, gutFeel: n }))}
-                    className={`flex flex-col items-center gap-1.5 py-3 border transition-colors ${
+                    className={`flex flex-col items-center gap-1.5 py-3 border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                       selected
                         ? 'border-ink bg-paper-2'
                         : 'border-rule hover:border-ink-muted'
@@ -266,6 +278,15 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
             </div>
           </div>
         </form>
+
+        <ConfirmDialog
+          open={confirmDelete}
+          title="Delete this nutrition log?"
+          body="This cannot be undone."
+          confirmLabel="Delete log"
+          onConfirm={performDelete}
+          onCancel={() => setConfirmDelete(false)}
+        />
       </div>
     </div>
   );

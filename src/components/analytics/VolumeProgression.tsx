@@ -86,6 +86,16 @@ export function VolumeProgression({ sessions, settings }: Props) {
 
   const currentTarget = phaseInfo ? TARGETS[phaseInfo.current.phase.name].weeklyHours : null;
 
+  const weekTotals = data.map((w) => w.swim + w.bike + w.run + w.brick + w.strength);
+  const latestH = weekTotals[weekTotals.length - 1] ?? 0;
+  const peakH = weekTotals.length ? Math.max(...weekTotals) : 0;
+  const srSummary =
+    data.length === 0
+      ? 'No volume data yet — configure a race in Settings to begin tracking.'
+      : `Weekly volume across ${data.length} weeks of the plan. Latest week ${latestH.toFixed(1)} hours${
+          currentTarget ? `, against current phase target ${currentTarget} hours` : ''
+        }. Peak week ${peakH.toFixed(1)} hours.`;
+
   return (
     <section className="space-y-4">
       <header className="flex items-baseline justify-between">
@@ -141,6 +151,7 @@ export function VolumeProgression({ sessions, settings }: Props) {
           </ResponsiveContainer>
         </div>
       )}
+      <p className="sr-only">{srSummary}</p>
     </section>
   );
 }

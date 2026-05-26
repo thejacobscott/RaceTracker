@@ -10,6 +10,7 @@ import { DisciplineRow } from '@/components/dashboard/DisciplineRow';
 import { LoadChart } from '@/components/dashboard/LoadChart';
 import { ThisWeek } from '@/components/dashboard/ThisWeek';
 import { RecentSessions } from '@/components/dashboard/RecentSessions';
+import { PageLoading } from '@/components/layout/PageLoading';
 
 export default function Dashboard() {
   const settings = useSettings();
@@ -29,7 +30,7 @@ export default function Dashboard() {
 
   // Loading: settings hook returns undefined while resolving, null when explicitly empty.
   if (settings === undefined) {
-    return <div className="caps text-ink-faint">loading…</div>;
+    return <PageLoading />;
   }
 
   return (

@@ -32,6 +32,19 @@ export function HRTrends({ sessions, settings }: Props) {
 
   const restingHr = settings?.restingHr;
 
+  const avgs = data.map((d) => d.avg).filter((v): v is number => v !== undefined);
+  const maxes = data.map((d) => d.max).filter((v): v is number => v !== undefined);
+  const avgRange = avgs.length ? `${Math.min(...avgs)}–${Math.max(...avgs)}` : null;
+  const maxRange = maxes.length ? `${Math.min(...maxes)}–${Math.max(...maxes)}` : null;
+  const srSummary =
+    data.length === 0
+      ? 'No heart-rate data logged yet.'
+      : `Heart rate across ${data.length} sessions. ${
+          avgRange ? `Average HR ranges ${avgRange} bpm. ` : ''
+        }${maxRange ? `Max HR ranges ${maxRange} bpm. ` : ''}${
+          restingHr ? `Resting HR ${restingHr} bpm.` : ''
+        }`.trim();
+
   return (
     <section className="space-y-4">
       <header className="flex items-baseline justify-between">
@@ -84,6 +97,7 @@ export function HRTrends({ sessions, settings }: Props) {
           </ResponsiveContainer>
         </div>
       )}
+      <p className="sr-only">{srSummary}</p>
     </section>
   );
 }

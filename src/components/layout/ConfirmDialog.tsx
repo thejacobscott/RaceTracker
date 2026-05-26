@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -43,6 +44,7 @@ export function ConfirmDialog({
   onCancel,
 }: ConfirmDialogProps) {
   const cancelRef = useRef<HTMLButtonElement>(null);
+  const trapRef = useFocusTrap<HTMLDivElement>(open);
 
   useEffect(() => {
     if (!open) return;
@@ -80,6 +82,7 @@ export function ConfirmDialog({
       aria-labelledby="confirm-dialog-title"
     >
       <div
+        ref={trapRef}
         className="my-16 md:my-24 mx-4 md:mx-auto md:max-w-[440px] bg-paper border border-rule"
         onClick={(e) => e.stopPropagation()}
       >

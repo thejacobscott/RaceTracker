@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import type { GearItem } from '@/lib/db';
 import { db } from '@/lib/db';
+import { ConfirmDialog } from '@/components/layout/ConfirmDialog';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 
 interface Props {
   onClose: () => void;
@@ -73,16 +75,24 @@ export function GearForm({ onClose, editing }: Props) {
     onClose();
   };
 
-  const handleDelete = async () => {
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const handleDelete = () => {
     if (!editing) return;
-    if (!confirm('Delete this gear item? This cannot be undone.')) return;
+    setConfirmDelete(true);
+  };
+
+  const performDelete = async () => {
+    if (!editing) return;
     await db.gear.delete(editing.id);
+    setConfirmDelete(false);
     onClose();
   };
 
   const showShoes = form.type === 'shoes';
   const showBike = form.type === 'bike';
   const showWetsuit = form.type === 'wetsuit';
+  const trapRef = useFocusTrap<HTMLDivElement>(true);
 
   return (
     <div
@@ -93,6 +103,7 @@ export function GearForm({ onClose, editing }: Props) {
       aria-labelledby="gear-modal-title"
     >
       <div
+        ref={trapRef}
         className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule shadow-[0_1px_0_0_var(--ink)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -128,7 +139,7 @@ export function GearForm({ onClose, editing }: Props) {
                     <button
                       type="button"
                       onClick={() => setForm((p) => ({ ...p, type }))}
-                      className={`w-full flex flex-col items-center gap-1.5 py-3 border transition-colors ${
+                      className={`w-full flex flex-col items-center gap-1.5 py-3 border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                         selected
                           ? 'border-accent bg-paper-2'
                           : 'border-rule hover:border-ink-muted'
@@ -333,6 +344,15 @@ export function GearForm({ onClose, editing }: Props) {
             </div>
           </div>
         </form>
+
+        <ConfirmDialog
+          open={confirmDelete}
+          title="Delete this gear item?"
+          body="This cannot be undone."
+          confirmLabel="Delete gear"
+          onConfirm={performDelete}
+          onCancel={() => setConfirmDelete(false)}
+        />
       </div>
     </div>
   );

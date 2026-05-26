@@ -76,6 +76,12 @@ export function LoadChart({ sessions, phase, weeks = 8 }: Props) {
     strength: 'var(--strength)',
   };
 
+  const weekTotals = data.map((d) => d.swim + d.bike + d.run + d.brick + d.strength);
+  const totalH = weekTotals.reduce((s, w) => s + w, 0);
+  const avgH = weekTotals.length ? totalH / weekTotals.length : 0;
+  const latestH = weekTotals[weekTotals.length - 1] ?? 0;
+  const srSummary = `Weekly training load over the last ${weeks} weeks. Total ${totalH.toFixed(1)} hours, averaging ${avgH.toFixed(1)} hours per week. Latest week: ${latestH.toFixed(1)} hours against a ${phase}-phase target of ${target} hours.`;
+
   return (
     <section className="space-y-4">
       <header className="flex items-baseline justify-between">
@@ -130,6 +136,8 @@ export function LoadChart({ sessions, phase, weeks = 8 }: Props) {
           </BarChart>
         </ResponsiveContainer>
       </div>
+
+      <p className="sr-only">{srSummary}</p>
 
       <ul className="flex flex-wrap gap-x-6 gap-y-1 text-caption">
         {(['swim', 'bike', 'run', 'brick', 'strength'] as const).map((d) => (

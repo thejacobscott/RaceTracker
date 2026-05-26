@@ -9,12 +9,13 @@ import { TransitionPanel } from '@/components/pacing/TransitionPanel';
 import { BikeLeg } from '@/components/pacing/BikeLeg';
 import { RunLeg } from '@/components/pacing/RunLeg';
 import { CourseNotes } from '@/components/pacing/CourseNotes';
+import { PageLoading } from '@/components/layout/PageLoading';
 
 export default function Pacing() {
   const settings = useSettings();
 
   if (settings === undefined) {
-    return <div className="caps text-ink-faint">loading…</div>;
+    return <PageLoading />;
   }
 
   const plan = buildPacingPlan(settings ?? null);

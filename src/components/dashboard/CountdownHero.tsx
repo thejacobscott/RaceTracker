@@ -9,6 +9,7 @@ import {
   paceSwimPer100,
   paceBikeMph,
   paceRunPerMile,
+  parseTargetMinutes,
 } from '@/lib/fmt';
 
 interface Props {
@@ -135,6 +136,11 @@ function Split({
   );
 }
 
+/** A target-time string is invalid only if it's non-empty and fails to parse. */
+const isInvalid = (v: string) => v.trim() !== '' && parseTargetMinutes(v) === 0;
+
+type TargetKey = 'finish' | 'swim' | 'bike' | 'run';
+
 function EditTargets({
   settings,
   onCancel,
@@ -149,8 +155,31 @@ function EditTargets({
   const [bike, setBike] = useState(settings.bikeTarget);
   const [run, setRun] = useState(settings.runTarget);
   const [saving, setSaving] = useState(false);
+  const [touched, setTouched] = useState<Record<TargetKey, boolean>>({
+    finish: false,
+    swim: false,
+    bike: false,
+    run: false,
+  });
+
+  const errors: Record<TargetKey, boolean> = {
+    finish: isInvalid(finish),
+    swim: isInvalid(swim),
+    bike: isInvalid(bike),
+    run: isInvalid(run),
+  };
+  const anyError = Object.values(errors).some(Boolean);
+  const anyTouchedError = (Object.keys(errors) as TargetKey[]).some(
+    (k) => touched[k] && errors[k],
+  );
+
+  const markTouched = (key: TargetKey) =>
+    setTouched((p) => ({ ...p, [key]: true }));
 
   const handleSave = async () => {
+    // Reveal all errors at once if the user submits without blurring.
+    setTouched({ finish: true, swim: true, bike: true, run: true });
+    if (anyError) return;
     setSaving(true);
     await onSave({
       targetFinish: finish,
@@ -170,18 +199,55 @@ function EditTargets({
       }}
     >
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 gap-x-10">
-        <TargetInput label="target finish" value={finish} onChange={setFinish} />
-        <TargetInput label="swim" value={swim} onChange={setSwim} accent="swim" />
-        <TargetInput label="bike" value={bike} onChange={setBike} accent="bike" />
-        <TargetInput label="run"  value={run}  onChange={setRun}  accent="run" />
+        <TargetInput
+          label="target finish"
+          value={finish}
+          onChange={setFinish}
+          onBlur={() => markTouched('finish')}
+          error={touched.finish && errors.finish}
+          previousValue={settings.targetFinish}
+        />
+        <TargetInput
+          label="swim"
+          value={swim}
+          onChange={setSwim}
+          onBlur={() => markTouched('swim')}
+          error={touched.swim && errors.swim}
+          previousValue={settings.swimTarget}
+          accent="swim"
+        />
+        <TargetInput
+          label="bike"
+          value={bike}
+          onChange={setBike}
+          onBlur={() => markTouched('bike')}
+          error={touched.bike && errors.bike}
+          previousValue={settings.bikeTarget}
+          accent="bike"
+        />
+        <TargetInput
+          label="run"
+          value={run}
+          onChange={setRun}
+          onBlur={() => markTouched('run')}
+          error={touched.run && errors.run}
+          previousValue={settings.runTarget}
+          accent="run"
+        />
       </div>
 
-      <p className="caps text-ink-faint">format: H:MM</p>
+      {anyTouchedError ? (
+        <p className="caps text-danger" role="alert">
+          enter H:MM time (e.g. 5:30) — won't save until fixed
+        </p>
+      ) : (
+        <p className="caps text-ink-faint">format: H:MM</p>
+      )}
 
       <div className="flex gap-3">
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || anyError}
           className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink text-paper caps hover:bg-accent disabled:opacity-50"
         >
           <Check size={14} />
@@ -204,15 +270,25 @@ function TargetInput({
   label,
   value,
   onChange,
+  onBlur,
   accent,
+  error,
+  previousValue,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
+  onBlur?: () => void;
   accent?: 'swim' | 'bike' | 'run';
+  error?: boolean;
+  previousValue?: string;
 }) {
   const accentClass =
     accent === 'swim' ? 'text-swim' : accent === 'bike' ? 'text-bike' : accent === 'run' ? 'text-run' : 'text-ink';
+  const valueClass = error ? 'text-danger' : accentClass;
+  const borderClass = error
+    ? 'border-danger focus:border-danger'
+    : 'border-rule focus:border-accent';
   return (
     <label className="flex flex-col gap-1">
       <span className="caps text-ink-faint">{label}</span>
@@ -220,9 +296,14 @@ function TargetInput({
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onBlur={onBlur}
         placeholder="H:MM"
-        className={`data text-[1.5rem] font-medium bg-transparent border-b border-rule focus:border-accent outline-none w-full ${accentClass}`}
+        aria-invalid={error || undefined}
+        className={`data text-[1.5rem] font-medium bg-transparent border-b outline-none w-full ${borderClass} ${valueClass}`}
       />
+      {error && previousValue && (
+        <span className="caps text-ink-faint">was {previousValue || '—'}</span>
+      )}
     </label>
   );
 }

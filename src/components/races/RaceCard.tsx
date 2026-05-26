@@ -29,7 +29,7 @@ export function RaceCard({ race, selected, onOpen }: Props) {
           <span className="kicker text-ink-muted">{race.region}</span>
           <h3 className="font-display text-[1.375rem] leading-tight text-ink">{race.name}</h3>
           <span className="caps text-ink-faint inline-flex items-center gap-1.5">
-            <MapPin size={11} />
+            <MapPin size={11} aria-hidden="true" />
             {race.location}
           </span>
         </div>

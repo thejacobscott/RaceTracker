@@ -4,7 +4,7 @@
   --paper-2:     #efeadb;
   --ink:         #1f2024;
   --ink-muted:   #6b6862;
-  --ink-faint:   #a09c92;
+  --ink-faint:   #7c7669; /* WCAG AA on --paper: 4.7:1 (was #a09c92 / 2.9:1) */
   --rule:        #dcd6c8;
 
   /* Single hot accent — classic golden brown, warm and read on cream */

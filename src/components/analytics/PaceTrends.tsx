@@ -73,6 +73,13 @@ export function PaceTrends({ sessions, settings }: Props) {
       <PaneSwim data={swimSeries} goal={swimGoal} />
       <PaneRun data={runSeries} goal={runGoal} />
       <PaneBike data={bikeSeries} goal={bikeGoal} />
+
+      <p className="sr-only">
+        Pace trends across three disciplines.
+        {' '}Swim: {swimSeries.length} sessions{swimGoal > 0 ? `, goal ${fmtDuration(swimGoal)} per 100 meters` : ''}.
+        {' '}Run: {runSeries.length} sessions{runGoal > 0 ? `, goal ${fmtDuration(runGoal)} per mile` : ''}.
+        {' '}Bike: {bikeSeries.length} sessions{bikeGoal > 0 ? `, goal ${bikeGoal.toFixed(1)} mph` : ''}.
+      </p>
     </section>
   );
 }

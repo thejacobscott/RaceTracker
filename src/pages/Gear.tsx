@@ -133,7 +133,7 @@ function FilterButton({
     <button
       type="button"
       onClick={onClick}
-      className={`caps transition-colors ${
+      className={`caps transition-colors hover:underline focus-visible:underline underline-offset-4 decoration-rule ${
         active ? 'text-ink' : 'text-ink-faint hover:text-ink-muted'
       }`}
       aria-pressed={active}

@@ -6,13 +6,14 @@ import { HRTrends } from '@/components/analytics/HRTrends';
 import { VolumeProgression } from '@/components/analytics/VolumeProgression';
 import { TrainingLoadACWR } from '@/components/analytics/TrainingLoadACWR';
 import { PRsBoard } from '@/components/analytics/PRsBoard';
+import { PageLoading } from '@/components/layout/PageLoading';
 
 export default function Analytics() {
   const sessions = useSessions();
   const settings = useSettings();
 
   if (settings === undefined) {
-    return <div className="caps text-ink-faint">loading…</div>;
+    return <PageLoading />;
   }
 
   return (

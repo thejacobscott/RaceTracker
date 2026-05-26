@@ -35,7 +35,7 @@ function BadgeCard({ def, earned }: { def: BadgeDef; earned: boolean }) {
   return (
     <article
       className={`h-full min-h-[150px] flex flex-col gap-2 p-4 border ${
-        earned ? 'border-accent' : 'border-rule bg-paper-2/30'
+        earned ? 'border-accent' : 'border-dashed border-rule bg-paper-2/60'
       }`}
     >
       <header className="flex items-center justify-between">

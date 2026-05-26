@@ -4,6 +4,7 @@ import type { Settings } from '@/lib/db';
 import { saveSettings } from '@/lib/db';
 import type { RaceEvent } from '@/lib/races';
 import { monthLabel, suggestRaceDate } from '@/lib/races';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 
 interface Props {
   race: RaceEvent;
@@ -14,6 +15,7 @@ interface Props {
 export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
   const [saving, setSaving] = useState(false);
   const selected = currentSettings?.selectedRaceId === race.id;
+  const trapRef = useFocusTrap<HTMLDivElement>(true);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -55,6 +57,7 @@ export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
       aria-labelledby="race-modal-title"
     >
       <div
+        ref={trapRef}
         className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule shadow-[0_1px_0_0_var(--ink)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -65,7 +68,7 @@ export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
               Ironman 70.3 {race.name}
             </h2>
             <span className="caps text-ink-faint inline-flex items-center gap-1.5">
-              <MapPin size={11} />
+              <MapPin size={11} aria-hidden="true" />
               {race.location}
             </span>
           </div>

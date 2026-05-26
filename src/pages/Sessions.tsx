@@ -63,7 +63,7 @@ export default function Sessions() {
                   <button
                     type="button"
                     onClick={() => setFilter(f.key)}
-                    className={`caps transition-colors ${
+                    className={`caps transition-colors hover:underline focus-visible:underline underline-offset-4 decoration-rule ${
                       selected ? f.tint : 'text-ink-faint hover:text-ink-muted'
                     }`}
                     aria-pressed={selected}

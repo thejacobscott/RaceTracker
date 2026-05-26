@@ -30,7 +30,7 @@ function PRCard({ pr }: { pr: PRRecord }) {
   return (
     <li
       className={`border p-4 flex flex-col gap-1.5 ${
-        earned ? 'border-rule' : 'border-rule bg-paper-2/30'
+        earned ? 'border-rule' : 'border-dashed border-rule bg-paper-2/60'
       }`}
     >
       <span className="caps text-ink-faint">{pr.label}</span>

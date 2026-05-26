@@ -35,7 +35,7 @@ export function AppleWatchPaste({ onParsed }: Props) {
         aria-expanded={open}
       >
         <span className="flex items-center gap-2 caps text-ink-muted">
-          <Sparkles size={14} className="text-accent" />
+          <Sparkles size={14} className="text-accent" aria-hidden="true" />
           paste from Apple Watch
         </span>
         {open ? (

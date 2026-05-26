@@ -14,6 +14,8 @@ import type { ParsedWorkout } from '@/lib/appleWatchParser';
 import { AppleWatchPaste } from './AppleWatchPaste';
 import { useGear } from '@/lib/hooks';
 import { relevantGearForDiscipline } from '@/lib/gear';
+import { ConfirmDialog } from '@/components/layout/ConfirmDialog';
+import { useFocusTrap } from '@/lib/useFocusTrap';
 
 interface Props {
   onClose: () => void;
@@ -62,6 +64,7 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
     const types = relevantGearForDiscipline(form.type);
     return allGear.filter((g) => !g.retired && types.includes(g.type));
   }, [allGear, form.type]);
+  const trapRef = useFocusTrap<HTMLDivElement>(true);
 
   const toggleGear = (id: string) => {
     setForm((p) => {
@@ -107,10 +110,17 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
     onClose();
   };
 
-  const handleDelete = async () => {
+  const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const handleDelete = () => {
     if (!editing) return;
-    if (!confirm('Delete this session? This cannot be undone.')) return;
+    setConfirmDelete(true);
+  };
+
+  const performDelete = async () => {
+    if (!editing) return;
     await db.sessions.delete(editing.id);
+    setConfirmDelete(false);
     onClose();
   };
 
@@ -123,6 +133,7 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
       aria-labelledby="log-modal-title"
     >
       <div
+        ref={trapRef}
         className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule shadow-[0_1px_0_0_var(--ink)]"
         onClick={(e) => e.stopPropagation()}
       >
@@ -158,7 +169,7 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
                       <button
                         type="button"
                         onClick={() => setForm((p) => ({ ...p, type }))}
-                        className={`w-full flex flex-col items-center gap-1.5 py-3 border transition-colors ${
+                        className={`w-full flex flex-col items-center gap-1.5 py-3 border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                           selected
                             ? 'border-accent bg-paper-2'
                             : 'border-rule hover:border-ink-muted'
@@ -423,6 +434,15 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
             </div>
           </form>
         </div>
+
+        <ConfirmDialog
+          open={confirmDelete}
+          title="Delete this session?"
+          body="This cannot be undone."
+          confirmLabel="Delete session"
+          onConfirm={performDelete}
+          onCancel={() => setConfirmDelete(false)}
+        />
       </div>
     </div>
   );
