@@ -22,14 +22,14 @@ export function RaceCard({ race, selected, onOpen }: Props) {
     <button
       type="button"
       onClick={onOpen}
-      className={`h-full min-h-[210px] flex flex-col gap-3 p-5 border text-left transition-colors hover:border-ink-muted ${
-        selected ? 'border-accent bg-paper-2' : 'border-rule'
+      className={`spec-card h-full min-h-[210px] flex flex-col gap-3 text-left transition-colors hover:border-ink-muted ${
+        selected ? 'border-accent bg-paper-2' : ''
       }`}
     >
       <header className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-1">
           <span className="kicker text-ink-muted">{race.region}</span>
-          <h3 className="font-display text-[1.375rem] leading-tight text-ink">{race.name}</h3>
+          <h3 className="font-display text-h3 leading-tight text-ink">{race.name}</h3>
           <span className="caps text-ink-faint inline-flex items-center gap-1.5">
             <MapPin size={11} aria-hidden="true" />
             {race.location}
@@ -56,7 +56,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex flex-col gap-0.5">
       <span className="caps text-ink-faint">{label}</span>
-      <span className="data text-[0.9375rem] text-ink">{value}</span>
+      <span className="data text-body text-ink">{value}</span>
     </div>
   );
 }

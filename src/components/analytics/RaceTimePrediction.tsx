@@ -35,10 +35,10 @@ export function RaceTimePrediction({ sessions, settings }: Props) {
       </header>
 
       <div className="flex items-baseline gap-6 flex-wrap">
-        <span className="data font-light text-[5.5rem] leading-none tracking-tight">
+        <span className="data font-light text-hero-xs leading-none tracking-tight">
           {fmtDuration(proj.total)}
         </span>
-        <span className="font-display italic text-ink-muted text-[1.25rem]">
+        <span className="font-display italic text-ink-muted text-h4">
           range <span className="data not-italic text-ink">{fmtDuration(proj.rangeMin)}</span> –{' '}
           <span className="data not-italic text-ink">{fmtDuration(proj.rangeMax)}</span>
         </span>
@@ -60,11 +60,11 @@ function Leg({ label, tint, leg }: { label: string; tint: string; leg: LegProjec
   return (
     <div className="flex flex-col gap-1">
       <dt className="caps text-ink-faint">{label}</dt>
-      <dd className={`data text-[1.5rem] font-medium ${tint}`}>{fmtDuration(leg.seconds)}</dd>
+      <dd className={`data text-h3-lg font-medium ${tint}`}>{fmtDuration(leg.seconds)}</dd>
       {leg.fromData ? (
-        <span className="data text-[0.8125rem] text-ink-muted">{leg.paceLabel}</span>
+        <span className="data text-caption text-ink-muted">{leg.paceLabel}</span>
       ) : (
-        <span className="text-[0.8125rem] text-ink-faint italic">
+        <span className="text-caption text-ink-faint italic">
           {leg.paceLabel} · from target
         </span>
       )}

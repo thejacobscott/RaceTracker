@@ -102,7 +102,7 @@ function ChartFrame({
         <span className="kicker text-ink-faint">{hint}</span>
       </div>
       {empty ? (
-        <p className="font-display italic text-ink-faint text-[0.9375rem] py-8">no data yet</p>
+        <p className="font-display italic text-ink-faint text-body py-8">no data yet</p>
       ) : (
         <div className="h-44">{children}</div>
       )}

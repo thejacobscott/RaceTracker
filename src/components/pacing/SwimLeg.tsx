@@ -15,10 +15,10 @@ export function SwimLeg({ plan }: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
         <div className="md:col-span-1 space-y-3">
-          <div className="data font-light text-[3.5rem] leading-none tracking-tight text-ink">
+          <div className="data font-light text-display-lg leading-none tracking-tight text-ink">
             {fmtDuration(plan.totalSeconds)}
           </div>
-          <div className="data text-[1.25rem] text-swim">{plan.pacePer100mLabel}</div>
+          <div className="data text-h4 text-swim">{plan.pacePer100mLabel}</div>
           <p className="text-caption text-ink-muted max-w-xs">
             steady · sustainable · save the engine for the bike
           </p>

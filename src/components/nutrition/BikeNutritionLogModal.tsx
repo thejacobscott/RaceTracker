@@ -91,13 +91,13 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
     >
       <div
         ref={trapRef}
-        className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule shadow-[0_1px_0_0_var(--ink)]"
+        className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex items-baseline justify-between gap-6 px-6 md:px-10 pt-6 md:pt-8 pb-4 border-b border-rule">
           <div className="flex flex-col gap-1">
             <span className="kicker text-ink-muted">{editing ? 'edit' : 'new entry'}</span>
-            <h2 id="nutrition-modal-title" className="font-display text-[1.75rem] leading-tight">
+            <h2 id="nutrition-modal-title" className="font-display text-h2-sm leading-tight">
               Bike nutrition
             </h2>
           </div>
@@ -107,7 +107,7 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
             aria-label="close"
             className="text-ink-muted hover:text-ink"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </header>
 
@@ -229,7 +229,7 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
                       style={{ background: GUT_FEEL_COLORS[n] }}
                       aria-hidden
                     />
-                    <span className="data text-[0.9375rem] text-ink">{n}</span>
+                    <span className="data text-body text-ink">{n}</span>
                     <span className="caps text-ink-faint">{GUT_FEEL_LABELS[n]}</span>
                   </button>
                 );

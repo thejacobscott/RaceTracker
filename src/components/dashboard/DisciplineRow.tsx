@@ -43,7 +43,7 @@ export function DisciplineRow({ sessions, today = new Date() }: Props) {
             <div key={d.key} className={`flex flex-col gap-2 ${i > 0 ? 'sm:pl-6' : ''}`}>
               <span className={`caps ${d.tint}`}>{d.label}</span>
 
-              <div className="data text-[1.75rem] font-light text-ink">
+              <div className="data text-h2-sm font-light text-ink">
                 {count === 0 ? '—' : fmtDistance(d.key, total)}
               </div>
 

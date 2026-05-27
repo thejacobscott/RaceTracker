@@ -34,8 +34,8 @@ export function BadgeGrid({ context }: Props) {
 function BadgeCard({ def, earned }: { def: BadgeDef; earned: boolean }) {
   return (
     <article
-      className={`h-full min-h-[150px] flex flex-col gap-2 p-4 border ${
-        earned ? 'border-accent' : 'border-dashed border-rule bg-paper-2/60'
+      className={`spec-card h-full min-h-[150px] flex flex-col gap-2 ${
+        earned ? 'border-accent' : 'border-dashed bg-paper-2/60'
       }`}
     >
       <header className="flex items-center justify-between">
@@ -46,7 +46,7 @@ function BadgeCard({ def, earned }: { def: BadgeDef; earned: boolean }) {
           }`}
         >
           {earned ? (
-            <span className="data text-[0.75rem] font-medium">✓</span>
+            <span className="data text-label font-medium">✓</span>
           ) : (
             <Lock size={12} />
           )}
@@ -58,7 +58,7 @@ function BadgeCard({ def, earned }: { def: BadgeDef; earned: boolean }) {
 
       <div className="flex-1 flex flex-col gap-1.5">
         <h3
-          className={`font-display text-[1.125rem] leading-tight ${
+          className={`font-display text-lede-lg leading-tight ${
             earned ? 'text-ink' : 'text-ink-muted'
           }`}
         >

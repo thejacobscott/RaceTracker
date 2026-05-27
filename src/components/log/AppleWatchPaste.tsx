@@ -59,7 +59,7 @@ export function AppleWatchPaste({ onParsed }: Props) {
             }}
             rows={5}
             placeholder={`Paste the share text from the Apple Workouts app. Example:\n\nOutdoor Run\nWorkout Distance\n6.20 mi\nTotal Time\n00:48:32\nAverage Heart Rate\n158 BPM`}
-            className="w-full bg-paper-2 border border-rule px-3 py-2 text-body font-mono text-[0.8125rem] focus:border-accent focus:outline-none resize-y"
+            className="w-full bg-paper-2 border border-rule px-3 py-2 text-body font-mono text-caption focus:border-accent focus:outline-none resize-y"
           />
 
           {lastDetected !== null && (

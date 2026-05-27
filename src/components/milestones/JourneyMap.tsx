@@ -63,7 +63,7 @@ function Node({
         {complete ? (
           <Check size={12} strokeWidth={2.5} />
         ) : (
-          <span className="caps text-[0.6875rem] data not-italic">{index + 1}</span>
+          <span className="caps text-kicker data not-italic">{index + 1}</span>
         )}
       </span>
 
@@ -73,7 +73,7 @@ function Node({
             {def.label}
           </span>
           {complete && date && (
-            <span className="font-display italic text-[0.875rem] text-ink-faint">
+            <span className="font-display italic text-caption-lg text-ink-faint">
               {fmtDate(date)}
             </span>
           )}

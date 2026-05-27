@@ -29,17 +29,17 @@ function PRCard({ pr }: { pr: PRRecord }) {
   const earned = pr.value > 0;
   return (
     <li
-      className={`border p-4 flex flex-col gap-1.5 ${
-        earned ? 'border-rule' : 'border-dashed border-rule bg-paper-2/60'
+      className={`spec-card flex flex-col gap-1.5 ${
+        earned ? '' : 'border-dashed bg-paper-2/60'
       }`}
     >
       <span className="caps text-ink-faint">{pr.label}</span>
       <span
-        className={`data text-[1.5rem] font-medium ${earned ? 'text-ink' : 'text-ink-faint'}`}
+        className={`data text-h3-lg font-medium ${earned ? 'text-ink' : 'text-ink-faint'}`}
       >
         {pr.formatted}
       </span>
-      <span className="font-display italic text-[0.875rem] text-ink-faint">
+      <span className="font-display italic text-caption-lg text-ink-faint">
         {pr.date ? fmtDate(pr.date) : 'unearned'}
       </span>
     </li>

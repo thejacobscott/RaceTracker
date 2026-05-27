@@ -37,7 +37,7 @@ export function SwimAlert({ sessions, today = new Date() }: Props) {
       <div className="flex items-baseline justify-between gap-6 flex-wrap">
         <div className="flex flex-col gap-1">
           <span className={`caps ${urgent ? 'text-accent' : 'text-ink-muted'}`}>swim alert</span>
-          <span className="font-display italic text-[1.25rem] text-ink">
+          <span className="font-display italic text-h4 text-ink">
             {days === null
               ? 'no swims logged yet'
               : days === 1

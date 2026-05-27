@@ -33,7 +33,7 @@ export function CostDashboard({ items }: Props) {
           {cost.byCategory.map(({ category, total }) => (
             <li key={category} className="flex items-baseline justify-between">
               <span className="caps text-ink-faint">{category}</span>
-              <span className="data text-[0.875rem] text-ink-muted">{fmtMoney(total)}</span>
+              <span className="data text-caption-lg text-ink-muted">{fmtMoney(total)}</span>
             </li>
           ))}
         </ul>
@@ -57,14 +57,14 @@ function Stat({
     <div className="flex flex-col gap-1">
       <span className="caps text-ink-faint">{label}</span>
       <span
-        className={`data text-[1.75rem] font-light leading-none ${
+        className={`data text-h2-sm font-light leading-none ${
           accent ? 'text-accent' : 'text-ink'
         }`}
       >
         {value}
       </span>
       {caption && (
-        <span className="font-display italic text-[0.8125rem] text-ink-faint truncate">
+        <span className="font-display italic text-caption text-ink-faint truncate">
           {caption}
         </span>
       )}

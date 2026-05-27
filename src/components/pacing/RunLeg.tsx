@@ -56,10 +56,10 @@ export function RunLeg({ plan }: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
         <div className="md:col-span-1 space-y-3">
-          <div className="data font-light text-[3.5rem] leading-none tracking-tight text-ink">
+          <div className="data font-light text-display-lg leading-none tracking-tight text-ink">
             {fmtDuration(plan.totalSeconds)}
           </div>
-          <div className="data text-[1.25rem] text-run">{plan.avgPaceLabel}</div>
+          <div className="data text-h4 text-run">{plan.avgPaceLabel}</div>
         </div>
 
         <ul className="md:col-span-2 space-y-2 border-l border-rule pl-6">
@@ -104,14 +104,14 @@ export function RunLeg({ plan }: Props) {
 
 function ZoneCard({ zone }: { zone: Zone }) {
   return (
-    <article className="h-full min-h-[140px] flex flex-col gap-2 p-4 border border-rule">
+    <article className="spec-card h-full min-h-[140px] flex flex-col gap-2">
       <header className="flex items-baseline justify-between">
         <span className="caps text-ink-muted">{zone.label}</span>
         <span className="caps text-ink-faint">
           <span className="data not-italic">{zone.miles}</span>
         </span>
       </header>
-      <h4 className="font-display text-[1.125rem] leading-tight text-ink">{zone.headline}</h4>
+      <h4 className="font-display text-lede-lg leading-tight text-ink">{zone.headline}</h4>
       <p className="text-caption italic font-display text-ink-muted">{zone.effortLabel}</p>
     </article>
   );

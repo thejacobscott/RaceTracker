@@ -304,7 +304,7 @@ function DataSection() {
 
       {/* Export */}
       <div className="space-y-3">
-        <h3 className="font-display text-[1.125rem] text-ink">Export</h3>
+        <h3 className="font-display text-lede-lg text-ink">Export</h3>
         <p className="text-body text-ink-muted max-w-reading">
           Download every Dexie table as a single JSON file. Use it as a backup or to move your
           log to a new device.
@@ -327,7 +327,7 @@ function DataSection() {
 
       {/* Import */}
       <div className="space-y-3">
-        <h3 className="font-display text-[1.125rem] text-ink">Import</h3>
+        <h3 className="font-display text-lede-lg text-ink">Import</h3>
         <p className="text-body text-ink-muted max-w-reading">
           Replace everything in IndexedDB with the contents of an exported JSON file. This
           overwrites existing sessions, gear, settings, and everything else.
@@ -362,7 +362,7 @@ function DataSection() {
           onChange={(e) => setPasteValue(e.target.value)}
           rows={4}
           placeholder='paste the contents of a tri-tracker export here, then click "import"'
-          className={`${baseInput} resize-y font-mono text-[0.8125rem]`}
+          className={`${baseInput} resize-y font-mono text-caption`}
         />
 
         {pasteValue.trim() && (
@@ -387,8 +387,8 @@ function DataSection() {
       </div>
 
       {/* Reset */}
-      <div className="space-y-3 border border-rule p-4">
-        <h3 className="font-display text-[1.125rem] text-ink inline-flex items-center gap-2">
+      <div className="space-y-3 border-t border-rule pt-4">
+        <h3 className="font-display text-lede-lg text-ink inline-flex items-center gap-2">
           <AlertTriangle size={16} className="text-danger" aria-hidden="true" />
           Reset all data
         </h3>

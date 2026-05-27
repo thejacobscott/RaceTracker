@@ -104,13 +104,13 @@ export function GearForm({ onClose, editing }: Props) {
     >
       <div
         ref={trapRef}
-        className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule shadow-[0_1px_0_0_var(--ink)]"
+        className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex items-baseline justify-between gap-6 px-6 md:px-10 pt-6 md:pt-8 pb-4 border-b border-rule">
           <div className="flex flex-col gap-1">
             <span className="kicker text-ink-muted">{editing ? 'edit' : 'new gear'}</span>
-            <h2 id="gear-modal-title" className="font-display text-[1.75rem] leading-tight">
+            <h2 id="gear-modal-title" className="font-display text-h2-sm leading-tight">
               {editing ? 'Edit gear' : 'Add gear'}
             </h2>
           </div>
@@ -120,7 +120,7 @@ export function GearForm({ onClose, editing }: Props) {
             aria-label="close"
             className="text-ink-muted hover:text-ink"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </header>
 
@@ -199,8 +199,8 @@ export function GearForm({ onClose, editing }: Props) {
 
           {/* Shoes-specific */}
           {showShoes && (
-            <fieldset className="border border-rule p-4 space-y-4">
-              <legend className="caps text-ink-muted px-2">shoe tracking</legend>
+            <fieldset className="border-t border-rule pt-4 space-y-4">
+              <legend className="caps text-ink-muted">shoe tracking</legend>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Field label="replace at · mi">
                   <input
@@ -232,8 +232,8 @@ export function GearForm({ onClose, editing }: Props) {
 
           {/* Bike-specific */}
           {showBike && (
-            <fieldset className="border border-rule p-4 space-y-4">
-              <legend className="caps text-ink-muted px-2">bike maintenance</legend>
+            <fieldset className="border-t border-rule pt-4 space-y-4">
+              <legend className="caps text-ink-muted">bike maintenance</legend>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <Field label="service interval · mi">
                   <input
@@ -275,8 +275,8 @@ export function GearForm({ onClose, editing }: Props) {
 
           {/* Wetsuit-specific */}
           {showWetsuit && (
-            <fieldset className="border border-rule p-4 space-y-4">
-              <legend className="caps text-ink-muted px-2">wetsuit tracking</legend>
+            <fieldset className="border-t border-rule pt-4 space-y-4">
+              <legend className="caps text-ink-muted">wetsuit tracking</legend>
               <Field label="prior uses">
                 <input
                   type="number"

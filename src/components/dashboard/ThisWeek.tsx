@@ -51,19 +51,19 @@ export function ThisWeek({ sessions, today = new Date() }: Props) {
               <span className={`caps ${d.isToday ? 'text-accent' : 'text-ink-faint'}`}>
                 {d.label}
               </span>
-              <span className="data text-[0.75rem] text-ink-muted">
+              <span className="data text-label text-ink-muted">
                 {d.iso.slice(8)}
               </span>
             </div>
 
             <ul className="space-y-1 min-h-[2.5rem]">
               {d.sessions.length === 0 ? (
-                <li className="text-ink-faint font-display italic text-[0.8125rem]">—</li>
+                <li className="text-ink-faint font-display italic text-caption">—</li>
               ) : (
                 d.sessions.map((s) => (
                   <li
                     key={s.id}
-                    className="flex items-center gap-2 text-[0.8125rem] text-ink-muted"
+                    className="flex items-center gap-2 text-caption text-ink-muted"
                   >
                     <span className={`inline-block w-2 h-2 ${TINT[s.type]}`} aria-hidden />
                     <span className="data">{fmtHours(s.duration)}</span>

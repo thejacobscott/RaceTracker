@@ -92,7 +92,7 @@ export default function Gear() {
           {gear.length === 0 ? (
             <EmptyState />
           ) : filtered.length === 0 ? (
-            <p className="font-display italic text-ink-muted text-[1.125rem] py-8">
+            <p className="font-display italic text-ink-muted text-lede-lg py-8">
               No {filter} gear yet.
             </p>
           ) : (
@@ -146,7 +146,7 @@ function FilterButton({
 function EmptyState() {
   return (
     <div className="py-12 max-w-reading space-y-3">
-      <p className="font-display italic text-[1.25rem] text-ink-muted">
+      <p className="font-display italic text-h4 text-ink-muted">
         Your locker is empty.
       </p>
       <p className="text-body text-ink-muted">

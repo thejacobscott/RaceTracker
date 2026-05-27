@@ -31,7 +31,7 @@ export function Nav() {
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   [
-                    'group inline-flex items-baseline gap-2 text-[0.8125rem] transition-colors',
+                    'group inline-flex items-baseline gap-2 text-caption transition-colors',
                     'hover:text-ink',
                     isActive ? 'text-ink' : 'text-ink-muted',
                   ].join(' ')
@@ -40,7 +40,7 @@ export function Nav() {
                 {({ isActive }) => (
                   <>
                     <span
-                      className={`font-display italic text-[0.75rem] ${
+                      className={`font-display italic text-label ${
                         isActive ? 'text-accent' : 'text-ink-faint'
                       } group-hover:text-accent`}
                     >

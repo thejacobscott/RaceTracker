@@ -24,7 +24,7 @@ export function ReadinessScore({ result }: Props) {
       </header>
 
       <div className="flex items-baseline gap-8 flex-wrap">
-        <span className="data font-light text-[6rem] leading-none tracking-tight">{score}</span>
+        <span className="data font-light text-hero-sm leading-none tracking-tight">{score}</span>
         <span className="caps text-ink-faint">out of 100</span>
       </div>
 
@@ -35,7 +35,7 @@ export function ReadinessScore({ result }: Props) {
             <li key={c.key} className="flex flex-col gap-1.5">
               <div className="flex items-baseline justify-between">
                 <span className="caps text-ink-faint">{c.label}</span>
-                <span className="data text-[0.8125rem] text-ink-muted">{v}</span>
+                <span className="data text-caption text-ink-muted">{v}</span>
               </div>
               <div className="h-[2px] bg-rule">
                 <div

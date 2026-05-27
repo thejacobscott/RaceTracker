@@ -45,8 +45,8 @@ export function GearCard({ computed, onEdit }: Props) {
     <button
       type="button"
       onClick={onEdit}
-      className={`h-full min-h-[200px] flex flex-col gap-3 p-5 border text-left transition-colors hover:border-ink-muted ${
-        status === 'retired' ? 'border-rule opacity-60' : 'border-rule'
+      className={`spec-card h-full min-h-[200px] flex flex-col gap-3 text-left transition-colors hover:border-ink-muted ${
+        status === 'retired' ? 'opacity-60' : ''
       }`}
     >
       <header className="flex items-start justify-between gap-3">
@@ -67,7 +67,7 @@ export function GearCard({ computed, onEdit }: Props) {
         {unit ? (
           <div className="space-y-1.5">
             <div className="flex items-baseline justify-between">
-              <span className="data text-[1.5rem] font-light text-ink">
+              <span className="data text-h3-lg font-light text-ink">
                 {unit === 'mi' ? `${Math.round(usage).toLocaleString()} mi` : `${usage} ${usage === 1 ? 'use' : 'uses'}`}
               </span>
               {limit && (
@@ -89,7 +89,7 @@ export function GearCard({ computed, onEdit }: Props) {
             )}
           </div>
         ) : (
-          <span className="font-display italic text-ink-faint text-[0.9375rem]">
+          <span className="font-display italic text-ink-faint text-body">
             inventory only
           </span>
         )}

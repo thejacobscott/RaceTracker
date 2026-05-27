@@ -28,7 +28,7 @@ export function PhaseStrip({ phases, progress }: Props) {
         </span>
       </header>
 
-      <div className="flex gap-1 h-8">
+      <div className="flex gap-1 h-8 border-b border-rule pb-1">
         {phases.map((p, i) => {
           const isPast = i < progress.index;
           const isCurrent = i === progress.index && progress.state === 'in-phase';
@@ -37,7 +37,7 @@ export function PhaseStrip({ phases, progress }: Props) {
           return (
             <div
               key={p.name}
-              className="relative border border-rule overflow-hidden"
+              className="overflow-hidden"
               style={{ flexBasis: `${fractions[i] * 100}%` }}
               title={`${p.name}: ${p.start} → ${p.end}`}
             >

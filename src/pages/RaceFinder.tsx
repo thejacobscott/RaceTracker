@@ -95,7 +95,7 @@ export default function RaceFinder() {
         </header>
 
         {filtered.length === 0 ? (
-          <p className="font-display italic text-ink-muted text-[1.125rem] py-8">
+          <p className="font-display italic text-ink-muted text-lede-lg py-8">
             No races match this filter combination. Try widening it.
           </p>
         ) : (

@@ -149,7 +149,7 @@ function HistoryList({
       </header>
 
       {logs.length === 0 ? (
-        <p className="font-display italic text-ink-muted text-[1.125rem] py-8">
+        <p className="font-display italic text-ink-muted text-lede-lg py-8">
           Nothing logged yet. Click <span className="caps text-ink">log nutrition</span> above
           after your next long ride.
         </p>
@@ -164,7 +164,7 @@ function HistoryList({
                   onClick={() => onEdit(l)}
                   className="w-full py-3 grid grid-cols-12 gap-4 items-baseline text-left hover:bg-paper-2 -mx-2 px-2"
                 >
-                  <span className="font-display italic col-span-3 text-ink-muted text-[0.875rem]">
+                  <span className="font-display italic col-span-3 text-ink-muted text-caption-lg">
                     {s ? fmtDate(s.date) : '—'}
                   </span>
                   <span className="data col-span-2 text-ink">{l.carbsPerHour} g/h</span>

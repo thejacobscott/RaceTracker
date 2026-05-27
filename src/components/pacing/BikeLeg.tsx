@@ -15,10 +15,10 @@ export function BikeLeg({ plan }: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
         <div className="md:col-span-1 space-y-3">
-          <div className="data font-light text-[3.5rem] leading-none tracking-tight text-ink">
+          <div className="data font-light text-display-lg leading-none tracking-tight text-ink">
             {fmtDuration(plan.totalSeconds)}
           </div>
-          <div className="data text-[1.25rem] text-bike">{plan.paceLabel}</div>
+          <div className="data text-h4 text-bike">{plan.paceLabel}</div>
         </div>
 
         <ul className="md:col-span-2 space-y-2 border-l border-rule pl-6">
@@ -49,9 +49,9 @@ export function BikeLeg({ plan }: Props) {
 
 function Quarter({ quarter }: { quarter: BikeQuarter }) {
   return (
-    <article className="h-full min-h-[200px] flex flex-col gap-3 p-4 border border-rule">
+    <article className="spec-card h-full min-h-[200px] flex flex-col gap-3">
       <header className="flex items-baseline justify-between">
-        <span className="data text-ink text-[1.125rem] font-medium">{quarter.id}</span>
+        <span className="data text-ink text-lede-lg font-medium">{quarter.id}</span>
         <span className="caps text-ink-faint">
           <span className="data not-italic">{quarter.milesFrom}</span>–
           <span className="data not-italic">{quarter.milesTo}</span> mi
@@ -60,7 +60,7 @@ function Quarter({ quarter }: { quarter: BikeQuarter }) {
 
       <div className="flex flex-col gap-1.5 flex-1">
         <span className="caps text-ink-muted">{quarter.effortLabel}</span>
-        <h4 className="font-display text-[1.125rem] leading-tight text-ink">{quarter.headline}</h4>
+        <h4 className="font-display text-lede-lg leading-tight text-ink">{quarter.headline}</h4>
         <p className="text-caption text-ink-muted leading-relaxed">{quarter.strategy}</p>
       </div>
     </article>

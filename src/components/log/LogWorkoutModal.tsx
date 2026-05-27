@@ -134,13 +134,13 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
     >
       <div
         ref={trapRef}
-        className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule shadow-[0_1px_0_0_var(--ink)]"
+        className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex items-baseline justify-between gap-6 px-6 md:px-10 pt-6 md:pt-8 pb-4 border-b border-rule">
           <div className="flex flex-col gap-1">
             <span className="kicker text-ink-muted">{editing ? 'edit' : 'new entry'}</span>
-            <h2 id="log-modal-title" className="font-display text-[1.75rem] leading-tight">
+            <h2 id="log-modal-title" className="font-display text-h2-sm leading-tight">
               {editing ? 'Edit session' : 'Log a session'}
             </h2>
           </div>
@@ -150,7 +150,7 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
             aria-label="close"
             className="text-ink-muted hover:text-ink"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </header>
 
@@ -248,8 +248,8 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
 
             {/* Brick — split legs */}
             {form.type === 'brick' && (
-              <fieldset className="border border-rule p-4 space-y-4">
-                <legend className="caps text-ink-muted px-2">brick legs</legend>
+              <fieldset className="border-t border-rule pt-4 space-y-4">
+                <legend className="caps text-ink-muted">brick legs</legend>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Field label="bike · mi">
                     <input
@@ -375,7 +375,7 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
                         <button
                           type="button"
                           onClick={() => toggleGear(g.id)}
-                          className={`inline-flex items-center gap-1.5 px-3 py-1 border text-[0.8125rem] transition-colors ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 border text-caption transition-colors ${
                             selected
                               ? 'border-accent bg-paper-2 text-ink'
                               : 'border-rule text-ink-muted hover:border-ink-muted'

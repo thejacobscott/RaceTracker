@@ -16,10 +16,10 @@ export function PacingHeader({ plan, settings }: Props) {
       </div>
 
       <div className="flex items-baseline gap-6 flex-wrap">
-        <span className="data font-light text-[6.5rem] leading-[0.95] tracking-tight text-ink">
+        <span className="data font-light text-hero-md leading-[0.95] tracking-tight text-ink">
           {fmtDuration(plan.finishSeconds)}
         </span>
-        <span className="font-display italic text-ink-muted text-[1.25rem]">
+        <span className="font-display italic text-ink-muted text-h4">
           all in · including T1 and T2
         </span>
       </div>
@@ -51,7 +51,7 @@ function Leg({
   return (
     <div className="flex flex-col gap-1">
       <dt className="caps text-ink-faint">{label}</dt>
-      <dd className={`data font-medium ${tint} ${small ? 'text-[1.125rem]' : 'text-[1.5rem]'}`}>
+      <dd className={`data font-medium ${tint} ${small ? 'text-lede-lg' : 'text-h3-lg'}`}>
         {fmtDuration(value)}
       </dd>
     </div>

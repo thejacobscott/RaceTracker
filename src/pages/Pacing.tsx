@@ -36,7 +36,7 @@ export default function Pacing() {
   }
 
   return (
-    <article className="space-y-20">
+    <article className="space-y-24">
       <div className="flex items-center justify-between gap-4 flex-wrap">
         <SectionLabel
           numeral="VII"

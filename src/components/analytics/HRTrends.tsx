@@ -53,7 +53,7 @@ export function HRTrends({ sessions, settings }: Props) {
       </header>
 
       {data.length === 0 ? (
-        <p className="font-display italic text-ink-faint text-[0.9375rem] py-8">
+        <p className="font-display italic text-ink-faint text-body py-8">
           log a few sessions with heart rate data first
         </p>
       ) : (

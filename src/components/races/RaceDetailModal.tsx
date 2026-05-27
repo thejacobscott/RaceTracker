@@ -58,13 +58,13 @@ export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
     >
       <div
         ref={trapRef}
-        className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule shadow-[0_1px_0_0_var(--ink)]"
+        className="my-8 md:my-12 mx-4 md:mx-auto md:max-w-[640px] bg-paper border border-rule"
         onClick={(e) => e.stopPropagation()}
       >
         <header className="flex items-start justify-between gap-6 px-6 md:px-10 pt-6 md:pt-8 pb-4 border-b border-rule">
           <div className="flex flex-col gap-1">
             <span className="kicker text-ink-muted">{race.region}</span>
-            <h2 id="race-modal-title" className="font-display text-[1.75rem] leading-tight">
+            <h2 id="race-modal-title" className="font-display text-h2-sm leading-tight">
               Ironman 70.3 {race.name}
             </h2>
             <span className="caps text-ink-faint inline-flex items-center gap-1.5">
@@ -78,7 +78,7 @@ export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
             aria-label="close"
             className="text-ink-muted hover:text-ink"
           >
-            <X size={20} />
+            <X size={18} />
           </button>
         </header>
 
@@ -105,7 +105,7 @@ export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
           {/* Strategy — the value-add */}
           <section className="space-y-2 border-l-2 border-accent pl-4">
             <span className="caps text-accent">course strategy</span>
-            <p className="font-display italic text-[1.0625rem] text-ink leading-relaxed">
+            <p className="font-display italic text-lede text-ink leading-relaxed">
               {race.strategy}
             </p>
           </section>
@@ -149,7 +149,7 @@ function Stat({ label, value, accent }: { label: string; value: string; accent?:
   return (
     <div className="flex flex-col gap-0.5">
       <span className="caps text-ink-faint">{label}</span>
-      <span className={`data text-[1rem] ${accent ? 'text-accent' : 'text-ink'} capitalize`}>
+      <span className={`data text-body-lg ${accent ? 'text-accent' : 'text-ink'} capitalize`}>
         {value}
       </span>
     </div>

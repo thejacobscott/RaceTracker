@@ -28,7 +28,7 @@ export function RecentSessions({ sessions, limit = 8 }: Props) {
       </header>
 
       {recent.length === 0 ? (
-        <p className="font-display italic text-ink-muted text-[1.125rem] py-8">
+        <p className="font-display italic text-ink-muted text-lede-lg py-8">
           Your log is empty. The first session you record will land here.
         </p>
       ) : (
@@ -39,7 +39,7 @@ export function RecentSessions({ sessions, limit = 8 }: Props) {
                 <span className={`caps col-span-2 ${TINT[s.type]}`}>{s.type}</span>
                 <span className="data col-span-3 text-ink">{fmtDistance(s.type, s.distance)}</span>
                 <span className="data col-span-3 text-ink-muted">{fmtDuration(s.duration)}</span>
-                <span className="font-display italic col-span-4 text-right text-ink-muted text-[0.875rem]">
+                <span className="font-display italic col-span-4 text-right text-ink-muted text-caption-lg">
                   {fmtDaysAgo(s.date)}
                 </span>
               </div>

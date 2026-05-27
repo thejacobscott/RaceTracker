@@ -42,7 +42,7 @@ export default function Sessions() {
 
   return (
     <>
-      <article className="space-y-12">
+      <article className="space-y-16">
         <SectionLabel numeral="II" title="Sessions" kicker="every workout, every week" />
 
         <header className="flex items-center justify-between gap-4 flex-wrap">
@@ -79,7 +79,7 @@ export default function Sessions() {
         {sessions.length === 0 ? (
           <EmptyState />
         ) : filtered.length === 0 ? (
-          <p className="font-display italic text-ink-muted text-[1.125rem] py-8">
+          <p className="font-display italic text-ink-muted text-lede-lg py-8">
             No {filter} sessions yet.
           </p>
         ) : (
@@ -135,7 +135,7 @@ function SessionRow({ session, onEdit }: { session: Session; onEdit: () => void 
         <span className="col-span-3 text-caption text-ink-muted truncate">
           {session.notes ?? ''}
         </span>
-        <span className="font-display italic col-span-2 text-right text-ink-muted text-[0.875rem]">
+        <span className="font-display italic col-span-2 text-right text-ink-muted text-caption-lg">
           {fmtDate(session.date)}
         </span>
       </button>
@@ -146,7 +146,7 @@ function SessionRow({ session, onEdit }: { session: Session; onEdit: () => void 
 function EmptyState() {
   return (
     <div className="py-12 max-w-reading space-y-3">
-      <p className="font-display italic text-[1.25rem] text-ink-muted">
+      <p className="font-display italic text-h4 text-ink-muted">
         Your log is empty.
       </p>
       <p className="text-body text-ink-muted">

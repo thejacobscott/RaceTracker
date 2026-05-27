@@ -10,9 +10,7 @@ export function SectionLabel({ numeral, kicker, title, align = 'left' }: Section
     <header className={`flex flex-col gap-2 ${align === 'center' ? 'items-center text-center' : ''}`}>
       {numeral && (
         <div className="caps flex items-baseline gap-3">
-          <span className="roman text-base not-italic" style={{ fontStyle: 'italic' }}>
-            {numeral}.
-          </span>
+          <span className="roman text-base">{numeral}.</span>
           <span>{title}</span>
         </div>
       )}

@@ -23,7 +23,7 @@ export function CountdownHero({ settings }: Props) {
     return (
       <section className="space-y-6">
         <span className="kicker">no race configured</span>
-        <h1 className="font-display font-light text-[5rem] leading-[0.95] tracking-tight text-ink-muted">
+        <h1 className="font-display font-light text-hero-xs leading-[0.95] tracking-tight text-ink-muted">
           set your race
         </h1>
         <p className="text-body max-w-reading text-ink-muted">
@@ -53,10 +53,10 @@ export function CountdownHero({ settings }: Props) {
       </div>
 
       <div className="flex items-baseline gap-6 flex-wrap">
-        <span className="data font-light text-[7.5rem] leading-[0.95] tracking-tight text-ink">
+        <span className="data font-light text-hero-lg leading-[0.95] tracking-tight text-ink">
           {passed ? '0' : days}
         </span>
-        <span className="font-display italic text-ink-muted text-[1.5rem]">
+        <span className="font-display italic text-ink-muted text-h3-lg">
           {passed ? 'race day passed' : `days out · ${Math.abs(weeks)} weeks`}
         </span>
       </div>
@@ -130,8 +130,8 @@ function Split({
   return (
     <div className="flex flex-col gap-1">
       <dt className="caps text-ink-faint">{label}</dt>
-      <dd className={`data text-[1.5rem] font-medium ${accentClass}`}>{value || '—'}</dd>
-      {pace && <span className="data text-[0.8125rem] text-ink-faint">{pace}</span>}
+      <dd className={`data text-h3-lg font-medium ${accentClass}`}>{value || '—'}</dd>
+      {pace && <span className="data text-caption text-ink-faint">{pace}</span>}
     </div>
   );
 }
@@ -299,7 +299,7 @@ function TargetInput({
         onBlur={onBlur}
         placeholder="H:MM"
         aria-invalid={error || undefined}
-        className={`data text-[1.5rem] font-medium bg-transparent border-b outline-none w-full ${borderClass} ${valueClass}`}
+        className={`data text-h3-lg font-medium bg-transparent border-b outline-none w-full ${borderClass} ${valueClass}`}
       />
       {error && previousValue && (
         <span className="caps text-ink-faint">was {previousValue || '—'}</span>

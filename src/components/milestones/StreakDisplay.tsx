@@ -26,7 +26,7 @@ export function StreakDisplay({ streaks }: Props) {
 function StreakCard({ streak }: { streak: StreakResult }) {
   const matchesBest = streak.current > 0 && streak.current === streak.best;
   return (
-    <article className="h-full min-h-[160px] flex flex-col gap-3 p-5 border border-rule">
+    <article className="spec-card h-full min-h-[160px] flex flex-col gap-3">
       <header className="flex flex-col gap-0.5">
         <span className="caps text-ink-muted">{streak.label}</span>
         <span className="text-caption italic font-display text-ink-faint">{streak.detail}</span>
@@ -35,7 +35,7 @@ function StreakCard({ streak }: { streak: StreakResult }) {
       <div className="flex-1 flex items-baseline gap-4">
         <div className="flex flex-col gap-0">
           <span
-            className={`data font-light text-[2.75rem] leading-none ${
+            className={`data font-light text-display-md leading-none ${
               matchesBest ? 'text-accent' : 'text-ink'
             }`}
           >
@@ -45,7 +45,7 @@ function StreakCard({ streak }: { streak: StreakResult }) {
         </div>
         <span className="text-ink-faint">·</span>
         <div className="flex flex-col gap-0">
-          <span className="data font-light text-[2.75rem] leading-none text-ink-muted">
+          <span className="data font-light text-display-md leading-none text-ink-muted">
             {streak.best}
           </span>
           <span className="caps text-ink-faint">best</span>

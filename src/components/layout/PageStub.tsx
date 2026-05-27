@@ -17,7 +17,7 @@ export function PageStub({ numeral, title, lede, buildsIn }: PageStubProps) {
     <article className="space-y-12">
       <SectionLabel numeral={numeral} title={title} kicker="placeholder" />
 
-      <h1 className="font-display font-light text-[3.5rem] leading-[1.05] tracking-tight max-w-reading">
+      <h1 className="font-display font-light text-display-lg leading-[1.05] tracking-tight max-w-reading">
         {lede}
       </h1>
 

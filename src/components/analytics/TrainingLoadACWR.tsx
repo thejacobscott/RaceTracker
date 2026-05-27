@@ -50,13 +50,13 @@ export function TrainingLoadACWR({ sessions }: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-6 items-start">
         <div className="md:col-span-1 space-y-3">
-          <div className="data font-light text-[4.5rem] leading-none tracking-tight text-ink">
+          <div className="data font-light text-display-xl leading-none tracking-tight text-ink">
             {summary.ratio > 0 ? summary.ratio.toFixed(2) : '—'}
           </div>
           <div className={`caps ${ZONE_COLOR[summary.zone]}`}>
             {summary.zone === 'sweet' ? 'sweet spot' : summary.zone}
           </div>
-          <p className="font-display italic text-ink-muted text-[1rem] max-w-xs">
+          <p className="font-display italic text-ink-muted text-body-lg max-w-xs">
             {ZONE_LABEL[summary.zone]}
           </p>
           <dl className="pt-2 space-y-1 text-caption">
@@ -67,7 +67,7 @@ export function TrainingLoadACWR({ sessions }: Props) {
 
         <div className="md:col-span-2 h-64">
           {!hasData ? (
-            <p className="font-display italic text-ink-faint text-[0.9375rem] py-8">
+            <p className="font-display italic text-ink-faint text-body py-8">
               log ~14+ days of sessions to see your acute/chronic ratio
             </p>
           ) : (

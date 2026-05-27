@@ -18,7 +18,7 @@ export function TransitionPanel({ plan }: Props) {
       <ol className="space-y-1.5">
         {plan.checklist.map((step, i) => (
           <li key={i} className="flex items-baseline gap-3">
-            <span className="data text-ink-faint text-[0.8125rem] w-6 shrink-0">
+            <span className="data text-ink-faint text-caption w-6 shrink-0">
               {String(i + 1).padStart(2, '0')}
             </span>
             <span className="text-body text-ink-muted">{step}</span>
