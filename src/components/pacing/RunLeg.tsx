@@ -77,7 +77,7 @@ export function RunLeg({ plan }: Props) {
       <div className="space-y-3 pt-2">
         <span className="caps text-ink-muted">three zones · negative split</span>
 
-        <div className="flex h-3 border border-rule">
+        <div className="flex h-5" aria-hidden>
           {zones.map((z) => (
             <div
               key={z.id}
@@ -85,9 +85,15 @@ export function RunLeg({ plan }: Props) {
                 z.id === 'open' ? 'bg-run/30' : z.id === 'settle' ? 'bg-run/60' : 'bg-run'
               }`}
               style={{ width: `${z.width}%` }}
-              aria-hidden
             />
           ))}
+        </div>
+
+        <div className="flex justify-between caps text-ink-faint">
+          <span className="data not-italic">0 mi</span>
+          <span className="data not-italic">{conservative.toFixed(0)} mi</span>
+          <span className="data not-italic">{(conservative + middle).toFixed(0)} mi</span>
+          <span className="data not-italic">{total.toFixed(1)} mi</span>
         </div>
 
         <ol className="grid grid-cols-1 sm:grid-cols-3 gap-3 auto-rows-fr">

@@ -119,7 +119,7 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
               onChange={(e) =>
                 setForm((p) => ({ ...p, rideSessionId: e.target.value }))
               }
-              className={baseInput}
+              className={`${baseInput} select-chevron`}
               required
               disabled={!!editing}
             >
@@ -219,7 +219,7 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
                     onClick={() => setForm((p) => ({ ...p, gutFeel: n }))}
                     className={`flex flex-col items-center gap-1.5 py-3 border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                       selected
-                        ? 'border-ink bg-paper-2'
+                        ? 'border-accent bg-paper-2'
                         : 'border-rule hover:border-ink-muted'
                     }`}
                     aria-pressed={selected}
@@ -271,7 +271,7 @@ export function BikeNutritionLogModal({ sessions, defaultSessionId, editing, onC
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-paper caps hover:bg-accent"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-paper caps hover:bg-accent whitespace-nowrap"
               >
                 {editing ? 'save changes' : 'log nutrition'}
               </button>

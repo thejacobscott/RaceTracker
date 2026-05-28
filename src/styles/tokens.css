@@ -17,6 +17,14 @@
   --warn:        #b87b2e;
   --danger:      #b04632;
 
+  /* Gut-feel scale (1=sick → 5=fueled) for Bike Nutrition logs.
+     Warm-to-cool through the gut spectrum. */
+  --gut-1:       #c0382f;
+  --gut-2:       #d4593e;
+  --gut-3:       #c9a661;
+  --gut-4:       #7a8a3a;
+  --gut-5:       #5a7a3a;
+
   /* Discipline tints — muted, ink-on-paper */
   --swim:        #3a6a8c;
   --bike:        #b25a2e;

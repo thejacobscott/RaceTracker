@@ -112,7 +112,7 @@ export default function RaceFinder() {
           </ul>
         )}
 
-        <p className="caps text-ink-faint text-center pt-8">
+        <p className="caps text-ink-faint pt-8">
           catalog is curated · verify dates and details on the official event page
         </p>
       </article>

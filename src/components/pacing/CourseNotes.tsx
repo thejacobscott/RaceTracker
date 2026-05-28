@@ -22,6 +22,14 @@ export function CourseNotes({ settings }: Props) {
     setSavedAt(Date.now());
   };
 
+  // Clear the "saved · just now" toast after a few seconds so it doesn't
+  // stick stale forever.
+  useEffect(() => {
+    if (savedAt === null) return;
+    const id = window.setTimeout(() => setSavedAt(null), 4000);
+    return () => window.clearTimeout(id);
+  }, [savedAt]);
+
   return (
     <section className="space-y-4">
       <header className="flex items-baseline justify-between">

@@ -439,6 +439,13 @@ export function monthLabel(m: number): string {
   return new Date(2000, m - 1, 1).toLocaleDateString('en-US', { month: 'short' });
 }
 
+/** Canonical display title for a race. Currently everything in the catalog
+ *  is an Ironman 70.3-branded event, but the prefix lives here so future
+ *  non-branded events can opt out without grepping for the string. */
+export function formatRaceTitle(r: RaceEvent): string {
+  return `Ironman 70.3 ${r.name}`;
+}
+
 /** Default raceDate to mid-month of the next occurrence of typicalMonth. */
 export function suggestRaceDate(typicalMonth: number, today: Date = new Date()): string {
   const year = today.getMonth() + 1 > typicalMonth ? today.getFullYear() + 1 : today.getFullYear();

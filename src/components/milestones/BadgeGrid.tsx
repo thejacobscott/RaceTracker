@@ -1,4 +1,4 @@
-import { Lock } from 'lucide-react';
+import { Check, Lock } from 'lucide-react';
 import type { BadgeDef, BadgeContext } from '@/lib/badges';
 import { BADGES } from '@/lib/badges';
 
@@ -46,7 +46,7 @@ function BadgeCard({ def, earned }: { def: BadgeDef; earned: boolean }) {
           }`}
         >
           {earned ? (
-            <span className="data text-label font-medium">✓</span>
+            <Check size={12} strokeWidth={2.5} />
           ) : (
             <Lock size={12} />
           )}

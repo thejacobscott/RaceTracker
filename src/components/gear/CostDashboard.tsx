@@ -54,7 +54,7 @@ function Stat({
   accent?: boolean;
 }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1 min-w-0">
       <span className="caps text-ink-faint">{label}</span>
       <span
         className={`data text-h2-sm font-light leading-none ${
@@ -64,7 +64,7 @@ function Stat({
         {value}
       </span>
       {caption && (
-        <span className="font-display italic text-caption text-ink-faint truncate">
+        <span className="hidden md:block font-display italic text-caption text-ink-faint line-clamp-1 break-words">
           {caption}
         </span>
       )}

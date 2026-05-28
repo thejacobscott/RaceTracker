@@ -63,7 +63,9 @@ function Node({
         {complete ? (
           <Check size={12} strokeWidth={2.5} />
         ) : (
-          <span className="caps text-kicker data not-italic">{index + 1}</span>
+          <span className="caps text-kicker data not-italic">
+            {String(index + 1).padStart(2, '0')}
+          </span>
         )}
       </span>
 

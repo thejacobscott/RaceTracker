@@ -61,7 +61,7 @@ export function NutritionTrend({ logs, sessions }: Props) {
       </header>
 
       {data.length === 0 ? (
-        <p className="font-display italic text-ink-faint text-body py-8">
+        <p className="empty-state">
           log a long ride's nutrition to see the trend
         </p>
       ) : (
@@ -142,7 +142,7 @@ export function NutritionTrend({ logs, sessions }: Props) {
                       r={6}
                       fill={payload.fill}
                       stroke="var(--paper)"
-                      strokeWidth={1.5}
+                      strokeWidth={1}
                     />
                   );
                 }}

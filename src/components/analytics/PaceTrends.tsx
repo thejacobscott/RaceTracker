@@ -97,12 +97,12 @@ function ChartFrame({
 }) {
   return (
     <div className="space-y-2">
-      <div className="flex items-baseline justify-between border-b border-rule pb-1">
+      <div className="flex items-baseline justify-between">
         <span className="caps text-ink-muted">{label}</span>
-        <span className="kicker text-ink-faint">{hint}</span>
+        <span className="kicker text-ink-muted">{hint}</span>
       </div>
       {empty ? (
-        <p className="font-display italic text-ink-faint text-body py-8">no data yet</p>
+        <p className="empty-state">no data yet</p>
       ) : (
         <div className="h-44">{children}</div>
       )}

@@ -337,7 +337,7 @@ export function GearForm({ onClose, editing }: Props) {
               </button>
               <button
                 type="submit"
-                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-paper caps hover:bg-accent"
+                className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-paper caps hover:bg-accent whitespace-nowrap"
               >
                 {editing ? 'save changes' : 'add gear'}
               </button>

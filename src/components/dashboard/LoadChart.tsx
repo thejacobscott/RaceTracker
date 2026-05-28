@@ -12,6 +12,14 @@ import type { Session } from '@/lib/db';
 import type { PhaseName } from '@/lib/phase';
 import { TARGETS } from '@/lib/readiness';
 import { startOfWeek, toISODate } from '@/lib/fmt';
+import {
+  CHART_AXIS_LINE,
+  CHART_CURSOR,
+  CHART_GRID,
+  CHART_TICK,
+  TOOLTIP_LABEL_STYLE,
+  TOOLTIP_STYLE,
+} from '@/lib/chartStyle';
 
 interface Props {
   sessions: Session[];
@@ -95,31 +103,24 @@ export function LoadChart({ sessions, phase, weeks = 8 }: Props) {
       <div className="h-64">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data} margin={{ top: 10, right: 8, bottom: 8, left: 0 }}>
-            <CartesianGrid stroke="var(--rule)" strokeDasharray="0" vertical={false} />
+            <CartesianGrid {...CHART_GRID} />
             <XAxis
               dataKey="label"
-              axisLine={{ stroke: 'var(--rule)' }}
+              axisLine={CHART_AXIS_LINE}
               tickLine={false}
-              tick={{ fill: 'var(--ink-faint)', fontFamily: 'IBM Plex Mono', fontSize: 11 }}
+              tick={CHART_TICK}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: 'var(--ink-faint)', fontFamily: 'IBM Plex Mono', fontSize: 11 }}
+              tick={CHART_TICK}
               width={32}
               tickFormatter={(v) => `${v}h`}
             />
             <Tooltip
-              cursor={{ fill: 'var(--paper-2)' }}
-              contentStyle={{
-                background: 'var(--paper)',
-                border: '1px solid var(--rule)',
-                borderRadius: 0,
-                fontFamily: 'IBM Plex Mono',
-                fontSize: 12,
-                color: 'var(--ink)',
-              }}
-              labelStyle={{ color: 'var(--ink-muted)' }}
+              cursor={CHART_CURSOR}
+              contentStyle={TOOLTIP_STYLE}
+              labelStyle={TOOLTIP_LABEL_STYLE}
               formatter={(value: number, name: string) => [`${value.toFixed(1)}h`, name]}
             />
             <ReferenceLine

@@ -67,7 +67,7 @@ export function TrainingLoadACWR({ sessions }: Props) {
 
         <div className="md:col-span-2 h-64">
           {!hasData ? (
-            <p className="font-display italic text-ink-faint text-body py-8">
+            <p className="empty-state">
               log ~14+ days of sessions to see your acute/chronic ratio
             </p>
           ) : (

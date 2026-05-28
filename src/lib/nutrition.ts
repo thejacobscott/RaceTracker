@@ -50,13 +50,14 @@ export function ridesNeedingNutrition(
     .sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
-/** Gut-feel 1–5 → color. Deliberately warm-to-cool through the gut spectrum. */
+/** Gut-feel 1–5 → color. Resolved from the --gut-N CSS variables in
+ *  tokens.css so the palette has one source of truth. */
 export const GUT_FEEL_COLORS: Record<1 | 2 | 3 | 4 | 5, string> = {
-  1: '#c0382f',
-  2: '#d4593e',
-  3: '#c9a661',
-  4: '#7a8a3a',
-  5: '#5a7a3a',
+  1: 'var(--gut-1)',
+  2: 'var(--gut-2)',
+  3: 'var(--gut-3)',
+  4: 'var(--gut-4)',
+  5: 'var(--gut-5)',
 };
 
 export const GUT_FEEL_LABELS: Record<1 | 2 | 3 | 4 | 5, string> = {

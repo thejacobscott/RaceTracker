@@ -6,10 +6,10 @@ interface Props {
   today?: Date;
 }
 
-const DISCIPLINES: Array<{ key: Discipline; label: string; tint: string }> = [
-  { key: 'swim', label: 'swim', tint: 'text-swim' },
-  { key: 'bike', label: 'bike', tint: 'text-bike' },
-  { key: 'run',  label: 'run',  tint: 'text-run'  },
+const DISCIPLINES: Array<{ key: Discipline; label: string; tint: string; swatch: string }> = [
+  { key: 'swim', label: 'swim', tint: 'text-swim', swatch: 'bg-swim' },
+  { key: 'bike', label: 'bike', tint: 'text-bike', swatch: 'bg-bike' },
+  { key: 'run',  label: 'run',  tint: 'text-run',  swatch: 'bg-run'  },
 ];
 
 const MS_PER_DAY = 86_400_000;
@@ -41,7 +41,10 @@ export function DisciplineRow({ sessions, today = new Date() }: Props) {
 
           return (
             <div key={d.key} className={`flex flex-col gap-2 ${i > 0 ? 'sm:pl-6' : ''}`}>
-              <span className={`caps ${d.tint}`}>{d.label}</span>
+              <span className={`caps inline-flex items-center gap-2 ${d.tint}`}>
+                <span className={`inline-block w-3 h-2 ${d.swatch}`} aria-hidden="true" />
+                {d.label}
+              </span>
 
               <div className="data text-h2-sm font-light text-ink">
                 {count === 0 ? '—' : fmtDistance(d.key, total)}

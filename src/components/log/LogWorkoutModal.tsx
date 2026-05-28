@@ -350,7 +350,7 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
                         perceivedEffort: e.target.value ? Number(e.target.value) : null,
                       }))
                     }
-                    className={baseInput}
+                    className={`${baseInput} select-chevron`}
                   >
                     <option value="">—</option>
                     {Array.from({ length: 10 }, (_, i) => i + 1).map((n) => (
@@ -426,7 +426,7 @@ export function LogWorkoutModal({ onClose, editing, defaultType }: Props) {
                 </button>
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-paper caps hover:bg-accent"
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-paper caps hover:bg-accent whitespace-nowrap"
                 >
                   {editing ? 'save changes' : 'log session'}
                 </button>

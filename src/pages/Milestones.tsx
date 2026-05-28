@@ -35,20 +35,29 @@ export default function Milestones() {
 
   const settingsOrNull = settings ?? null;
 
-  const milestoneContext: MilestoneContext = {
-    sessions,
-    gear,
-    settings: settingsOrNull,
-    phaseName: phaseInfo?.phase.name,
-  };
+  // Memoize the context objects: they're consumed by a useEffect that
+  // would otherwise re-fire (and hit Dexie) on every render, since
+  // React sees fresh object identities each pass.
+  const milestoneContext = useMemo<MilestoneContext>(
+    () => ({
+      sessions,
+      gear,
+      settings: settingsOrNull,
+      phaseName: phaseInfo?.phase.name,
+    }),
+    [sessions, gear, settingsOrNull, phaseInfo?.phase.name],
+  );
 
-  const badgeContext: BadgeContext = {
-    sessions,
-    gear,
-    settings: settingsOrNull,
-    readinessScore: readiness?.score ?? 0,
-    projectedSeconds: projection?.total ?? 0,
-  };
+  const badgeContext = useMemo<BadgeContext>(
+    () => ({
+      sessions,
+      gear,
+      settings: settingsOrNull,
+      readinessScore: readiness?.score ?? 0,
+      projectedSeconds: projection?.total ?? 0,
+    }),
+    [sessions, gear, settingsOrNull, readiness?.score, projection?.total],
+  );
 
   const streaks = useMemo(() => computeStreaks(sessions), [sessions]);
 
@@ -87,16 +96,7 @@ export default function Milestones() {
     })().catch(() => {
       // Swallow — autosave failures aren't actionable for the user
     });
-  }, [
-    sessions,
-    gear,
-    settings,
-    readiness?.score,
-    projection?.total,
-    phaseInfo?.phase.name,
-    badgeContext,
-    milestoneContext,
-  ]);
+  }, [settings, badgeContext, milestoneContext]);
 
   return (
     <article className="space-y-24">

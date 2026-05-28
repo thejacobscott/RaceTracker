@@ -68,7 +68,9 @@ export function GearCard({ computed, onEdit }: Props) {
           <div className="space-y-1.5">
             <div className="flex items-baseline justify-between">
               <span className="data text-h3-lg font-light text-ink">
-                {unit === 'mi' ? `${Math.round(usage).toLocaleString()} mi` : `${usage} ${usage === 1 ? 'use' : 'uses'}`}
+                {unit === 'mi'
+                  ? `${Math.round(usage).toLocaleString()} mi`
+                  : `${usage.toLocaleString()} ${usage === 1 ? 'use' : 'uses'}`}
               </span>
               {limit && (
                 <span className="caps text-ink-faint">

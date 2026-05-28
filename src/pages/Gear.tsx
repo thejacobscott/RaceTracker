@@ -62,7 +62,7 @@ export default function Gear() {
             <button
               type="button"
               onClick={() => setModal({ mode: 'new' })}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent whitespace-nowrap"
             >
               <Plus size={14} />
               add gear
@@ -77,15 +77,20 @@ export default function Gear() {
                   label={f}
                 />
               ))}
-              <span className="caps text-ink-faint">·</span>
-              {TYPE_FILTERS.map((f) => (
-                <FilterButton
-                  key={f}
-                  active={filter === f}
-                  onClick={() => setFilter(f)}
-                  label={f}
-                />
-              ))}
+              <div
+                className="flex items-baseline gap-x-6 gap-y-2 flex-wrap border-l border-rule pl-6 ml-2"
+                role="group"
+                aria-label="filter by type"
+              >
+                {TYPE_FILTERS.map((f) => (
+                  <FilterButton
+                    key={f}
+                    active={filter === f}
+                    onClick={() => setFilter(f)}
+                    label={f}
+                  />
+                ))}
+              </div>
             </div>
           </header>
 

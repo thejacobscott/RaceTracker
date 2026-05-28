@@ -70,7 +70,7 @@ function DifficultyDots({ level }: { level: number }) {
           <span
             key={i}
             className={`inline-block w-1.5 h-1.5 rounded-full ${
-              i <= level ? 'bg-ink' : 'bg-rule'
+              i <= level ? 'bg-ink' : 'border border-rule bg-paper'
             }`}
             aria-hidden
           />

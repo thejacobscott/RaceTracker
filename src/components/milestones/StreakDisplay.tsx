@@ -43,9 +43,13 @@ function StreakCard({ streak }: { streak: StreakResult }) {
           </span>
           <span className="caps text-ink-faint">current</span>
         </div>
-        <span className="text-ink-faint">·</span>
+        <span className="text-ink-faint" aria-hidden="true">·</span>
         <div className="flex flex-col gap-0">
-          <span className="data font-light text-display-md leading-none text-ink-muted">
+          <span
+            className={`data font-light text-display-md leading-none ${
+              matchesBest ? 'text-accent' : 'text-ink-muted'
+            }`}
+          >
             {streak.best}
           </span>
           <span className="caps text-ink-faint">best</span>

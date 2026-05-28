@@ -10,6 +10,7 @@ import { BikeLeg } from '@/components/pacing/BikeLeg';
 import { RunLeg } from '@/components/pacing/RunLeg';
 import { CourseNotes } from '@/components/pacing/CourseNotes';
 import { PageLoading } from '@/components/layout/PageLoading';
+import { EmptyPageState } from '@/components/layout/EmptyPageState';
 
 export default function Pacing() {
   const settings = useSettings();
@@ -22,16 +23,26 @@ export default function Pacing() {
 
   if (!plan || !settings) {
     return (
-      <article className="space-y-12">
-        <SectionLabel numeral="VII" title="Race-Day Pacing" kicker="set a race first" />
-        <p className="text-body max-w-reading text-ink-muted">
-          The pacing plan is built from your target finish and discipline splits. Set them in{' '}
-          <Link to="/settings" className="underline decoration-accent underline-offset-4 hover:text-ink">
-            Settings
-          </Link>{' '}
-          (or edit them inline from the Dashboard), then come back.
+      <EmptyPageState kicker="race-day pacing">
+        <p className="empty-state max-w-reading">
+          The pacing plan is built from your target finish and discipline
+          splits — there's nothing to plan until those are set.
         </p>
-      </article>
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <Link
+            to="/races"
+            className="inline-flex items-center px-5 py-3 border border-ink text-body caps text-ink hover:bg-ink hover:text-paper transition-colors whitespace-nowrap"
+          >
+            pick a race
+          </Link>
+          <Link
+            to="/settings"
+            className="inline-flex items-center px-5 py-3 border border-rule text-body caps text-ink-muted hover:text-ink hover:border-ink-muted transition-colors whitespace-nowrap"
+          >
+            open settings
+          </Link>
+        </div>
+      </EmptyPageState>
     );
   }
 

@@ -49,7 +49,7 @@ export default function Sessions() {
           <button
             type="button"
             onClick={() => setModalState({ mode: 'new' })}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent whitespace-nowrap"
           >
             <Plus size={14} />
             log session
@@ -64,7 +64,7 @@ export default function Sessions() {
                     type="button"
                     onClick={() => setFilter(f.key)}
                     className={`caps transition-colors hover:underline focus-visible:underline underline-offset-4 decoration-rule ${
-                      selected ? f.tint : 'text-ink-faint hover:text-ink-muted'
+                      selected ? 'text-ink' : 'text-ink-faint hover:text-ink-muted'
                     }`}
                     aria-pressed={selected}
                   >
@@ -79,9 +79,18 @@ export default function Sessions() {
         {sessions.length === 0 ? (
           <EmptyState />
         ) : filtered.length === 0 ? (
-          <p className="font-display italic text-ink-muted text-lede-lg py-8">
-            No {filter} sessions yet.
-          </p>
+          <div className="py-8 space-y-3">
+            <p className="font-display italic text-ink-muted text-lede-lg">
+              No {filter} sessions yet.
+            </p>
+            <button
+              type="button"
+              onClick={() => setFilter('all')}
+              className="caps text-ink-muted hover:text-ink underline decoration-accent underline-offset-4"
+            >
+              show all sessions
+            </button>
+          </div>
         ) : (
           <div className="space-y-12">
             {grouped.map(({ monthKey, monthLabel, items }) => (
@@ -125,7 +134,7 @@ function SessionRow({ session, onEdit }: { session: Session; onEdit: () => void 
       <button
         type="button"
         onClick={onEdit}
-        className="w-full py-3 grid grid-cols-12 gap-4 items-baseline text-left hover:bg-paper-2 -mx-2 px-2"
+        className="group w-full py-3 grid grid-cols-12 gap-4 items-baseline text-left hover:bg-paper-2"
       >
         <span className={`caps col-span-2 ${TINT[session.type]}`}>{session.type}</span>
         <span className="data col-span-3 text-ink">

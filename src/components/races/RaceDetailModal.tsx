@@ -3,7 +3,7 @@ import { Check, ExternalLink, MapPin, X } from 'lucide-react';
 import type { Settings } from '@/lib/db';
 import { saveSettings } from '@/lib/db';
 import type { RaceEvent } from '@/lib/races';
-import { monthLabel, suggestRaceDate } from '@/lib/races';
+import { formatRaceTitle, monthLabel, suggestRaceDate } from '@/lib/races';
 import { useFocusTrap } from '@/lib/useFocusTrap';
 
 interface Props {
@@ -33,7 +33,7 @@ export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
   const handleSelect = async () => {
     setSaving(true);
     const patch: Partial<Settings> = {
-      raceName: `Ironman 70.3 ${race.name}`,
+      raceName: formatRaceTitle(race),
       selectedRaceId: race.id,
     };
     if (!currentSettings?.raceDate) {
@@ -65,7 +65,7 @@ export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
           <div className="flex flex-col gap-1">
             <span className="kicker text-ink-muted">{race.region}</span>
             <h2 id="race-modal-title" className="font-display text-h2-sm leading-tight">
-              Ironman 70.3 {race.name}
+              {formatRaceTitle(race)}
             </h2>
             <span className="caps text-ink-faint inline-flex items-center gap-1.5">
               <MapPin size={11} aria-hidden="true" />
@@ -124,20 +124,34 @@ export function RaceDetailModal({ race, currentSettings, onClose }: Props) {
 
           {/* Actions */}
           <div className="flex items-center justify-between gap-4 pt-4 border-t border-rule">
-            <p className="text-caption text-ink-faint italic font-display max-w-xs">
-              {selected
-                ? 'this is your selected race'
-                : 'selecting writes the name, sets the date if blank, and seeds course notes from the strategy above.'}
-            </p>
-            <button
-              type="button"
-              onClick={handleSelect}
-              disabled={saving || selected}
-              className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-paper caps hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              <Check size={14} />
-              {selected ? 'already selected' : 'select this race'}
-            </button>
+            {selected ? (
+              <>
+                <p className="text-caption text-ink-faint italic font-display max-w-xs">
+                  the dashboard countdown, pacing plan, and course notes are
+                  already tracking this race.
+                </p>
+                <span className="caps text-accent inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <Check size={14} aria-hidden="true" />
+                  this is your selected race
+                </span>
+              </>
+            ) : (
+              <>
+                <p className="text-caption text-ink-faint italic font-display max-w-xs">
+                  selecting writes the name, sets the date if blank, and seeds
+                  course notes from the strategy above.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleSelect}
+                  disabled={saving}
+                  className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-ink text-paper caps hover:bg-accent whitespace-nowrap disabled:opacity-50"
+                >
+                  <Check size={14} aria-hidden="true" />
+                  select this race
+                </button>
+              </>
+            )}
           </div>
         </div>
       </div>

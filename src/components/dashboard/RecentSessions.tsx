@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import type { Session } from '@/lib/db';
-import { fmtDistance, fmtDuration, fmtDaysAgo } from '@/lib/fmt';
+import { fmtDistance, fmtDuration, fmtDaysAgo, fmtDate } from '@/lib/fmt';
 
 interface Props {
   sessions: Session[];
@@ -40,7 +40,7 @@ export function RecentSessions({ sessions, limit = 8 }: Props) {
                 <span className="data col-span-3 text-ink">{fmtDistance(s.type, s.distance)}</span>
                 <span className="data col-span-3 text-ink-muted">{fmtDuration(s.duration)}</span>
                 <span className="font-display italic col-span-4 text-right text-ink-muted text-caption-lg">
-                  {fmtDaysAgo(s.date)}
+                  {fmtDaysAgo(s.date)} <span className="text-ink-faint">· {fmtDate(s.date)}</span>
                 </span>
               </div>
               {s.notes && (

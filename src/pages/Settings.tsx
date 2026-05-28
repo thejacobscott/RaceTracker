@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertTriangle, Download, FileUp, RotateCcw } from 'lucide-react';
+import { AlertTriangle, Download, FileUp, RotateCcw, Sparkles } from 'lucide-react';
 import type { Settings as SettingsRecord } from '@/lib/db';
 import {
   clearAllData,
@@ -74,7 +74,10 @@ function InitialSetup() {
 
   return (
     <article className="space-y-12">
-      <SectionLabel numeral="IX" title="Settings" kicker="first-time setup" />
+      <SectionLabel
+        title="First-time setup"
+        kicker="three minutes to set the board in motion"
+      />
 
       <p className="text-body max-w-reading text-ink-muted">
         Configure your race and plan to bring the dashboard to life. You can pick an event in{' '}
@@ -122,7 +125,7 @@ function InitialSetup() {
           <select
             value={planLength}
             onChange={(e) => setPlanLength(Number(e.target.value) as 7 | 10)}
-            className={baseInput}
+            className={`${baseInput} select-chevron`}
           >
             <option value={7}>7 months</option>
             <option value={10}>10 months</option>
@@ -132,8 +135,9 @@ function InitialSetup() {
         <button
           type="submit"
           disabled={saving || !raceDate}
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-ink text-paper caps hover:bg-accent disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent whitespace-nowrap disabled:opacity-50"
         >
+          <Sparkles size={14} aria-hidden="true" />
           {saving ? 'saving…' : 'create plan'}
         </button>
       </form>
@@ -247,6 +251,19 @@ function DataSection() {
   const [resetStep, setResetStep] = useState<0 | 1 | 2>(0);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // "saved · filename.json" and import messages fade after a few seconds so
+  // they don't sit stale on the page forever.
+  useEffect(() => {
+    if (!filename) return;
+    const id = window.setTimeout(() => setFilename(null), 4000);
+    return () => window.clearTimeout(id);
+  }, [filename]);
+  useEffect(() => {
+    if (!importMsg) return;
+    const id = window.setTimeout(() => setImportMsg(null), 6000);
+    return () => window.clearTimeout(id);
+  }, [importMsg]);
+
   const handleExport = async () => {
     setBusy(true);
     try {
@@ -313,7 +330,7 @@ function DataSection() {
           type="button"
           onClick={handleExport}
           disabled={busy}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent disabled:opacity-50"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent whitespace-nowrap disabled:opacity-50"
         >
           <Download size={14} />
           export all data
@@ -573,7 +590,7 @@ function SelectField<T extends string | number>({
       <select
         value={value}
         onChange={(e) => saveSettings({ [field]: parse(e.target.value) } as Partial<SettingsRecord>)}
-        className={baseInput}
+        className={`${baseInput} select-chevron`}
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

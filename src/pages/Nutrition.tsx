@@ -49,7 +49,7 @@ export default function Nutrition() {
           <button
             type="button"
             onClick={() => setModal({ mode: 'new' })}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper caps hover:bg-accent whitespace-nowrap"
           >
             <Plus size={14} />
             log nutrition
@@ -98,7 +98,7 @@ function NeedsLoggingPrompt({
   onOpen: (sessionId: string) => void;
 }) {
   return (
-    <section className="border-l-2 border-accent pl-4 py-2 space-y-3">
+    <section className="border-l-2 border-accent pl-4 py-2 space-y-3 mb-8">
       <header className="flex items-baseline justify-between">
         <span className="caps text-accent">rides awaiting nutrition logs</span>
         <span className="kicker text-ink-muted">≥40 mi · log it while it's fresh</span>
@@ -162,7 +162,7 @@ function HistoryList({
                 <button
                   type="button"
                   onClick={() => onEdit(l)}
-                  className="w-full py-3 grid grid-cols-12 gap-4 items-baseline text-left hover:bg-paper-2 -mx-2 px-2"
+                  className="group w-full py-3 grid grid-cols-12 gap-4 items-baseline text-left hover:bg-paper-2"
                 >
                   <span className="font-display italic col-span-3 text-ink-muted text-caption-lg">
                     {s ? fmtDate(s.date) : '—'}
@@ -179,7 +179,7 @@ function HistoryList({
                       <span className="data not-italic">{l.gutFeel}</span> {GUT_FEEL_LABELS[l.gutFeel]}
                     </span>
                   </span>
-                  <span className="col-span-1 caps text-ink-faint text-right">edit</span>
+                  <span className="col-span-1 caps text-ink-faint text-right group-hover:text-accent transition-colors">edit</span>
                 </button>
               </li>
             );

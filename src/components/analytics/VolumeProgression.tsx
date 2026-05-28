@@ -108,7 +108,7 @@ export function VolumeProgression({ sessions, settings }: Props) {
       </header>
 
       {data.length === 0 ? (
-        <p className="font-display italic text-ink-faint text-body py-8">
+        <p className="empty-state">
           no plan configured
         </p>
       ) : (
@@ -150,6 +150,20 @@ export function VolumeProgression({ sessions, settings }: Props) {
             </BarChart>
           </ResponsiveContainer>
         </div>
+      )}
+      {data.length > 0 && (
+        <ul className="flex flex-wrap gap-x-6 gap-y-1 text-caption">
+          {(['swim', 'bike', 'run', 'brick', 'strength'] as const).map((d) => (
+            <li key={d} className="flex items-center gap-2 caps">
+              <span
+                className="inline-block w-3 h-2"
+                style={{ background: TINTS[d] }}
+                aria-hidden
+              />
+              {d}
+            </li>
+          ))}
+        </ul>
       )}
       <p className="sr-only">{srSummary}</p>
     </section>

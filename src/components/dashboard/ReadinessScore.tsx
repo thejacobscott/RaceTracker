@@ -37,7 +37,9 @@ export function ReadinessScore({ result }: Props) {
                 <span className="caps text-ink-faint">{c.label}</span>
                 <span className="data text-caption text-ink-muted">{v}</span>
               </div>
-              <div className="h-[2px] bg-rule">
+              {/* Readiness bars at 3px (fill-this-toward-100) — distinct
+                  from Gear wear-bars at 2px (consumption-against-limit). */}
+              <div className="h-[3px] bg-rule">
                 <div
                   className="h-full bg-accent"
                   style={{ width: `${v}%`, transition: 'width 500ms ease-out' }}

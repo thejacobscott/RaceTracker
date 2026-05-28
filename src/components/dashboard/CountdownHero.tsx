@@ -248,7 +248,7 @@ function EditTargets({
         <button
           type="submit"
           disabled={saving || anyError}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink text-paper caps hover:bg-accent disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink text-paper caps hover:bg-accent whitespace-nowrap disabled:opacity-50"
         >
           <Check size={14} />
           save
