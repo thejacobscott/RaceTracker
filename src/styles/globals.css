@@ -84,6 +84,9 @@
   }
 
   /* Print — strip chrome, leave the document. Used by the Pacing planner. */
+  @page {
+    margin: 0.75in;
+  }
   @media print {
     body {
       background: white;
@@ -95,7 +98,11 @@
     .no-print {
       display: none !important;
     }
-    /* Page margins handled by browser; remove our own bg + padding. */
+    /* Reveal print-only header (race name + date repeats per spread). */
+    .print-only {
+      display: block !important;
+    }
+    /* Page margins handled by @page above; remove our own bg + padding. */
     main {
       padding: 0 !important;
       max-width: none !important;
@@ -111,6 +118,11 @@
     article > * {
       break-inside: avoid;
     }
+  }
+
+  /* Hide print-only elements on screen — revealed by the @media print rule. */
+  .print-only {
+    display: none;
   }
 }
 

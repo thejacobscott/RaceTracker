@@ -8,7 +8,13 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.svg'],
+      includeAssets: [
+        'icon.svg',
+        'apple-touch-icon.svg',
+        'favicon.ico',
+        'screen-dashboard.png',
+        'screen-analytics.png',
+      ],
       manifest: {
         name: 'Tri Tracker — Ironman 70.3',
         short_name: 'Tri Tracker',
@@ -40,9 +46,25 @@ export default defineConfig({
             purpose: 'any',
           },
         ],
+        screenshots: [
+          {
+            src: '/screen-dashboard.png',
+            sizes: '1280x720',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'Dashboard — countdown, phase, readiness, weekly load',
+          },
+          {
+            src: '/screen-analytics.png',
+            sizes: '1280x720',
+            type: 'image/png',
+            form_factor: 'wide',
+            label: 'Analytics — pace, HR, volume, ACWR, PR board',
+          },
+        ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,woff2,woff,ttf}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff2,woff,ttf}'],
         // Self-hosted fonts can be large — bump the threshold.
         maximumFileSizeToCacheInBytes: 5_000_000,
         runtimeCaching: [
@@ -64,6 +86,20 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+    },
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        // Split heavy third-party deps into vendor chunks so the main
+        // bundle stays lean. Recharts is the heaviest by far (~150KB);
+        // Dexie + react-router pull their own weight too.
+        manualChunks: {
+          'recharts': ['recharts'],
+          'dexie': ['dexie', 'dexie-react-hooks'],
+          'react-router': ['react-router-dom'],
+        },
+      },
     },
   },
 });
